@@ -1,0 +1,989 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ข้อมูล Application | ระบบงานประกันตัวอย่าง</title>
+<style>
+:root {
+  --font-family: Tahoma, 'Leelawadee UI', Arial, sans-serif;
+  --navy: #344c77;
+  --navy-text: #f2f5fb;
+  --navy-border: #2b3e61;
+  --page: #f9fafd;
+  --text: #202a3b;
+  --link: #254d87;
+  --focus: #286aab;
+  --section-blue: #c4d9f3;
+  --section-edge: #6386b6;
+  --section-gray: #d6dfec;
+  --section-health: #c6dceb;
+  --table-blue: #4e678e;
+  --table-row: #f4f6fa;
+  --selected: #e3eefc;
+  --border: #8a98ae;
+  --control-border: #75839a;
+  --button-bg: #e8edf5;
+  --disabled-bg: #eef1f6;
+  --disabled-border: #c9d2df;
+  --disabled-text: #566276;
+  --primary: #a7cdf5;
+  --back: #f7edba;
+  --notice: #f3d378;
+  --success: #bce1c6;
+  --edit: #f5d5ad;
+}
+
+*{box-sizing:border-box}
+body{margin:10px;background:var(--page);color:var(--text);font:16px var(--font-family)}
+[hidden]{display:none!important}
+a{color:var(--link)}
+:focus-visible{outline:2px solid var(--focus);outline-offset:2px}
+header,footer{background:var(--navy);color:var(--navy-text);border:1px solid var(--navy-border);border-radius:4px}
+header{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px 16px;min-height:50px;padding:7px 12px;font-size:14px}
+.queue{display:flex;flex-wrap:wrap;gap:4px 12px;margin:0;padding:0;list-style:none}
+.queue li+li{border-left:1px solid #8193b4;padding-left:12px}
+.count{display:inline-block;padding:1px 3px;background:#f7df8d;color:#201a09}
+.alert{background:#a63436;color:#fff}
+main{margin:13px 3px 0}
+.tabs{display:flex;align-items:flex-end;gap:2px;overflow-x:auto;padding-bottom:2px}
+.tabs a{flex:none;padding:4px 8px;border:1px solid var(--border);border-radius:4px 4px 0 0;background:linear-gradient(#fff,#e2e8f1);color:#40516b;text-decoration:none;font-size:14px}
+.tabs [aria-current]{border-top:3px solid #ad6924;background:#fff;color:var(--link)}
+.panel{padding:16px;border:1px solid var(--border);background:white;overflow-x:auto}
+.form-content{min-width:1180px}
+.section-title{margin:0;padding:2px 6px;border-left:4px solid var(--section-edge);background:var(--section-blue);font-size:21px;line-height:28px;text-decoration:underline}
+h2.section-title{margin-top:6px}
+.row{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));align-items:center;min-height:32px;gap:6px}
+.field{display:grid;grid-template-columns:48% minmax(0,1fr);align-items:center;gap:6px}
+.field>label,.field>.label{text-align:right}
+.span-two{grid-column:span 2}
+.field.span-two{grid-template-columns:24% minmax(0,1fr)}
+.center{text-align:center}
+input:not([type=radio]),select{width:100%;height:25px;padding:2px 5px;border:1px solid var(--control-border);border-radius:2px;background:#fff;color:inherit;font-size:15px}
+input:disabled,select:disabled{background:var(--disabled-bg);border-color:var(--disabled-border);color:var(--disabled-text);opacity:1}
+input.date{max-width:156px}
+input.measurement{max-width:112px}
+input[type=radio]{vertical-align:middle}
+.input-group{display:flex;gap:6px;align-items:center}
+.input-group select{width:auto;max-width:100%}
+.input-group label{white-space:nowrap}
+.short-inputs input{width:38px}
+.identity .input-group input{max-width:228px}
+[data-screen=insured] .identity>.label,[data-screen=payer] .identity>.label{text-align:left;padding-left:6px}
+[data-screen=insured] .identity,[data-screen=payer] .identity{grid-template-columns:48% minmax(0,1fr);padding-left:12.5%}
+button{padding:3px 8px;border:1px solid var(--control-border);border-radius:2px;background:var(--button-bg);color:inherit;font-size:14px;cursor:pointer;white-space:nowrap}
+.personal{padding-top:25px}
+.occupation{margin:10px 0}
+.age{color:var(--link)}
+.addresses{margin-top:42px}
+.address-body{padding:25px 12px 11px;border:1px solid var(--border)}
+.address-body fieldset{margin:4px 0 0;padding:4px 12px 10px;border:1px solid var(--border);min-width:0}
+.address-body legend{padding:0 4px}
+.address-body h2,.pending h1{margin:0;font-size:21px}
+.address-body p,.form-content>p{margin:4px 0;color:var(--navy);font-size:14px}
+.pending{min-height:155px}
+.actions{display:flex;justify-content:flex-end;gap:12px;padding:9px 2.4% 9px 0}
+.actions.between{justify-content:space-between}
+.actions a{padding:4px 10px;border:1px solid var(--control-border);color:var(--text);text-decoration:none;text-align:center}
+.next{min-width:140px;background:var(--primary)}
+.back{min-width:185px;background:var(--back)}
+.actions a:hover{filter:brightness(0.95)}
+footer{margin-top:92px;padding:3px 10px;text-align:center;font-size:13px}
+
+.beneficiary-panel{padding-bottom:42px}
+.beneficiary-dialog .beneficiary-title,.beneficiary-title{margin:0 0 3px;background:var(--section-gray)}
+.beneficiary-table{width:100%;border-collapse:collapse;border:1px solid var(--border)}
+.beneficiary-table th{padding:6px;background:var(--table-blue);color:#fff;border-right:1px solid #e0e8f4}
+.beneficiary-table td{padding:6px;border-top:1px solid var(--border)}
+.beneficiary-table td:first-child:not([colspan]){text-align:center}
+.beneficiary-table tr[data-selected]{background:var(--selected)}
+.beneficiary-buttons{display:flex;gap:5px;margin-top:4px}
+.beneficiary-buttons button{width:clamp(100px,12vw,228px);min-height:29px;background:#eee}
+.beneficiary-buttons button:disabled{border-color:var(--disabled-border);color:var(--disabled-text);cursor:default}
+.beneficiary-dialog{width:94vw;max-width:none;max-height:calc(100dvh - 24px);padding:0;border:2px solid #fff;background:var(--page);overflow:auto;color:inherit}
+.beneficiary-dialog::backdrop{background:rgb(0 0 0 / 70%)}
+.beneficiary-dialog .form-content{min-width:1160px}
+.beneficiary-form-body{padding:0 7px 5px}
+.beneficiary-dialog .full-row{grid-column:span 4;grid-template-columns:12% minmax(0,1fr)}
+.beneficiary-dialog .full-row input{width:85%}
+.beneficiary-card input{max-width:220px}
+#beneficiary-check-result{font-size:13px;color:var(--navy)}
+#beneficiary-share{text-align:right}
+.address-toggle{justify-self:end;padding-right:3px}
+.beneficiary-address{min-width:0;margin:0;padding:7px 10px 12px;border:1px solid var(--border)}
+.beneficiary-dialog .beneficiary-buttons{justify-content:flex-end}
+.screen-reader{position:absolute;width:1px;height:1px;clip-path:inset(50%);overflow:hidden;white-space:nowrap}
+
+.health-content>.section-title{background:var(--section-health);margin-bottom:9px}
+.health-question h2{margin:0;padding:3px 5px;background:var(--section-blue);font-size:16px;font-weight:400}
+.health-answer{display:grid;grid-template-columns:12.5% 12.5% 25% 50%;align-items:center;min-height:54px;padding:4px 6px}
+.health-answer>label{padding-right:12px}
+.health-question textarea{width:100%;min-height:25px;padding:2px 5px;border:1px solid var(--control-border);border-radius:2px;font-size:15px}
+.health-question textarea:disabled{background:var(--disabled-bg);border-color:var(--disabled-border)}
+.health-conditions{margin-left:12.5%;padding:0 0 8px}
+.health-conditions label{display:block;line-height:24px}
+.smoking-row{display:grid;grid-template-columns:14% 13% 10% 13% 13% 4% 4% 1fr;align-items:center;gap:6px;margin:0 5px 6px 12.5%}
+.health-answer .input-group input{width:40%}
+.drink-condition{justify-self:center;width:57%}
+.health-question input[type=checkbox],.tax-choices input{vertical-align:middle}
+.muted-title{background:var(--section-gray)}
+.tax-choices{display:flex;gap:74px;padding:5px 0 9px 12.5%}
+.pdpa-button{width:228px;min-height:29px;margin:4px 0;background:var(--notice)}
+.document-content>.tabs{margin-top:8px}
+.document-list{padding:14px;border:1px solid var(--border)}
+.document-table{width:100%;border-collapse:collapse;border:1px solid var(--border)}
+.document-table th,.document-table tfoot td{padding:6px;background:var(--table-blue);color:white;border-right:1px solid #e0e8f4}
+.document-table td{padding:5px;border-right:1px solid var(--border);background:var(--table-row)}
+.document-table tfoot td{height:32px}
+.document-table tr[data-selected] td{background:var(--selected)}
+.document-table td button{width:100%}
+.document-table .link-button{text-align:left;text-decoration:underline;border:0;background:none;font-size:16px;padding-left:0}
+.document-refresh{display:flex;justify-content:flex-end;align-items:center;gap:12px;margin-top:9px}
+.document-refresh button{width:225px}
+.document-actions{display:grid;grid-template-columns:1fr auto 25%;align-items:center}
+.document-actions .back{justify-self:start}
+.document-actions button{justify-self:end;background:var(--success);min-height:28px}
+.document-actions select{min-width:185px}
+.document-dialog{max-width:min(560px,94vw);width:100%;padding:12px;border:2px solid var(--border);background:var(--page);color:inherit}
+.document-dialog .input-group{justify-content:flex-end}
+.document-dialog::backdrop{background:rgb(0 0 0 / 65%)}
+
+body.application-search-page main{margin-top:6px;overflow-x:auto}
+body.application-search-page footer{margin-top:8px}
+.application-search{min-width:1180px}
+.application-search-row{display:grid;grid-template-columns:12.3% 25% 12.3% 25%;align-items:center;gap:7px;min-height:35px}
+.application-search-row>label,.application-search-label{text-align:right}
+.search-period select{min-width:73px}
+.search-statuses{grid-column:2/-1;display:flex;align-items:center;flex-wrap:wrap;gap:5px 16px}
+.application-search-row:has(.search-statuses){grid-template-columns:12.3% 1fr}
+.search-statuses label{white-space:nowrap}
+.search-statuses input{margin:0;vertical-align:middle}
+.application-search-row.find-row{grid-template-columns:12.3% 38% 140px;column-gap:7px;margin-bottom:5px}
+.application-find{background:var(--primary);min-height:28px;margin-left:10px}
+.application-search-subtitle{margin:3px 0 7px;padding:4px 6px;background:var(--section-gray);font-size:16px;font-weight:400}
+#application-search-status{padding:4px 6px;margin:0}
+.application-summary{margin:0 auto 8px;border-collapse:collapse;text-align:center}
+.application-summary td,.application-summary th{border:1px solid var(--border);padding:5px 10px}
+.application-summary td{background:var(--table-row)}
+.application-summary tr>:last-child{background:var(--section-gray)}
+.application-results-table .edit-application{background:var(--edit)}
+.application-results-table .view-application{background:var(--primary)}
+.application-results-table .edit-application{display:block;padding:3px 8px;border:1px solid var(--control-border);text-align:center;text-decoration:none;white-space:nowrap}
+.new-application{display:inline-block;margin-top:9px;padding:8px;border:1px solid var(--control-border);background:var(--success);color:var(--text);text-decoration:none}
+.application-search:has(#application-search-results[hidden]) .new-application{margin-top:18px}
+#application-details-body{display:grid;grid-template-columns:max-content 1fr;gap:5px 12px}
+#application-details-body dd{margin:0}
+
+button,input,select,textarea,option,optgroup,dialog{font-family:var(--font-family)}
+input[type=checkbox],input[type=radio]{accent-color:var(--link)}
+</style>
+</head>
+<body>
+<header>
+  <strong>ระบบงานประกันตัวอย่าง</strong>
+  <ul class="queue" aria-label="คิวงานตัวอย่าง">
+    <li>เมนู</li><li>คิวงาน <span class="count">2</span> <span class="count alert">94</span></li>
+    <li>งานส่งขออนุมัติ <span class="count alert">14</span></li><li>งานรออนุมัติ</li>
+    <li>งานผ่านการพิจารณา</li><li>ขอความเห็น</li><li>ข้อความ <span class="count alert">157</span></li>
+  </ul>
+  <span>ผู้ใช้งาน DEMO-001 เจ้าหน้าที่ตัวอย่าง</span>
+</header>
+<main>
+<nav class="tabs" id="main-tabs" aria-label="ขั้นตอนใบสมัคร"><a href="#application" aria-current="page">ข้อมูล Application</a>
+<a href="#insured">ข้อมูลผู้เอาประกัน</a>
+<a href="#payer">ข้อมูลผู้ชำระเบี้ย</a>
+<a href="#payment">การชำระเบี้ย</a>
+<a href="#beneficiary">ข้อมูลผู้รับผลประโยชน์</a>
+<a href="#health">แถลงสุขภาพ</a>
+<a href="#documents">เอกสาร</a></nav>
+
+<section data-screen="application">
+  <div class="panel"><div class="form-content">
+    <h1 class="section-title">ข้อมูล Application</h1>
+    <div class="row"><div class="field "><label for="reference">เลขที่อ้างอิงการชำระ :</label><input id="reference" value="PAY-DEMO-0001" class="" disabled></div><span class="span-two">ApplicationID ประกันโรคร้ายแรง : <span id="app-critical-reference">CRI-DEMO-0001</span></span></div>
+    <div class="row"><div class="field "><label for="app-id">ApplicationID :</label><input id="app-id" value="APP-DEMO-0001" class="" disabled></div></div>
+    <div class="row"><div class="field "><label for="insurer">บริษัทประกัน :</label><select id="insurer" disabled><option>บริษัท ประกันตัวอย่าง จำกัด</option></select></div><div class="field"><span class="label">งวดความคุ้มครอง :</span><div class="input-group"><select id="application-month" aria-label="เดือน" disabled><option value="12">ธ.ค.</option></select><select id="application-year" aria-label="ปี" disabled><option>2569</option></select></div></div></div>
+    <div class="row"><div class="field "><label for="1-dob">วันเกิด :</label><input id="1-dob" value="08/04/2540" class="date" disabled></div><div class="field"><span class="label">อายุเมื่อสมัคร :</span><span><span class="age">29 ปี</span></span></div></div>
+    <div class="row"><div class="field "><label for="plan">แผน :</label><select id="plan" disabled><option>แผน 1 (1–39 ปี)</option></select></div><div class="field "><label for="frequency">ประเภทการชำระ :</label><select id="frequency" disabled><option>รายเดือน</option></select></div><span class="center">เบี้ยประกัน : 140</span></div>
+    <h2 class="section-title">ข้อมูลผู้เอาประกัน</h2>
+    <div class="row"><div class="field "><label for="1-prefix">คำนำหน้าชื่อ :</label><select id="1-prefix" data-shared="prefix"><option>คุณ</option><option>นาย</option><option>นาง</option><option>นางสาว</option></select></div><div class="field "><label for="1-first">ชื่อ :</label><input id="1-first" value="ผู้สมัคร" data-shared="first" autocomplete="off"></div><div class="field "><label for="1-last">นามสกุล :</label><input id="1-last" value="ตัวอย่าง" data-shared="last" autocomplete="off"></div></div>
+    <div class="row"><div class="field span-two identity"><span class="label" id="1-card-label"><label><input type="radio" name="identity-1" data-kind="card" checked> เลขที่บัตรประชาชน</label> :</span><div class="input-group"><input id="1-card" aria-labelledby="1-card-label" data-shared="card" autocomplete="off" inputmode="numeric" maxlength="13" value="0000000000000"><button type="button" id="check-id">ตรวจสอบ</button></div></div></div>
+    <div class="row"><div class="field span-two identity"><span class="label" id="1-passport-label"><label><input type="radio" name="identity-1" data-kind="passport" > เลขที่ Passport</label> :</span><div class="input-group"><input id="1-passport" aria-labelledby="1-passport-label" data-shared="passport" autocomplete="off" maxlength="20" disabled></div></div></div>
+    <p id="check-result" role="status" hidden></p>
+    <h2 class="section-title">ข้อมูลผู้แทน</h2>
+    <div class="row"><div class="field span-two"><label for="agent">รหัสผู้แทน :</label><input id="agent" value="DEMO-001 ผู้แทนตัวอย่าง สาขาสำนักงานใหญ่"></div><div class="field "><label for="vehicle">หมายเลขรถ :</label><select id="vehicle" ><option>000 (ไม่ระบุ)</option><option>รถตัวอย่าง 001</option></select></div></div>
+    <div class="row"><div class="field "><label for="branch">สาขา :</label><select id="branch" disabled><option>สำนักงานใหญ่</option></select></div><div class="field "><label for="team">ทีม :</label><select id="team" disabled><option>ทีมงานตัวอย่าง</option></select></div></div>
+  </div></div>
+  <div class="actions"><a class="next" href="#insured">ถัดไป</a></div>
+</section>
+
+<section data-screen="insured" hidden>
+  <div class="panel"><div class="form-content">
+    <h1 class="section-title">ข้อมูลผู้เอาประกัน</h1>
+    <div class="personal">
+      <div class="row"><div class="field "><label for="2-prefix">คำนำหน้า :</label><select id="2-prefix" data-shared="prefix"><option>คุณ</option><option>นาย</option><option>นาง</option><option>นางสาว</option></select></div><div class="field "><label for="2-first">ชื่อ :</label><input id="2-first" value="ผู้สมัคร" data-shared="first" autocomplete="off"></div><div class="field "><label for="2-last">นามสกุล :</label><input id="2-last" value="ตัวอย่าง" data-shared="last" autocomplete="off"></div></div>
+      <div class="row"><div class="field "><label for="gender">เพศ :</label><select id="gender" ><option>•••โปรดระบุ•••</option><option>ชาย</option><option>หญิง</option><option>ไม่ประสงค์ระบุ</option></select></div></div>
+      <div class="row"><div class="field "><label for="2-dob">วันเกิด :</label><input id="2-dob" value="08/04/2540" class="date" disabled></div><div class="field"><span class="label">อายุเมื่อสมัคร :</span><span><span class="age">29 ปี</span></span></div></div>
+      <div class="row"><div class="field span-two identity"><span class="label" id="2-card-label"><label><input type="radio" name="identity-2" data-kind="card" checked> เลขที่บัตรประชาชน</label> :</span><div class="input-group"><input id="2-card" aria-labelledby="2-card-label" data-shared="card" autocomplete="off" inputmode="numeric" maxlength="13" value="0000000000000"></div></div></div>
+      <div class="row"><div class="field span-two identity"><span class="label" id="2-passport-label"><label><input type="radio" name="identity-2" data-kind="passport" > เลขที่ Passport</label> :</span><div class="input-group"><input id="2-passport" aria-labelledby="2-passport-label" data-shared="passport" autocomplete="off" maxlength="20" disabled></div></div></div>
+      <div class="row"><div class="field "><label for="marital">สถานภาพสมรส :</label><select id="marital" ><option>•••โปรดระบุ•••</option><option>โสด</option><option>สมรส</option><option>หย่า</option><option>หม้าย</option></select></div></div>
+      <div class="row"><div class="field "><label for="height">ส่วนสูง :</label><div class="input-group"><input id="height" class="measurement" type="number" min="0" step="any"><span>ซ.ม.</span></div></div><div class="field "><label for="weight">น้ำหนัก :</label><div class="input-group"><input id="weight" class="measurement" type="number" min="0" step="any"><span>ก.ก.</span></div></div></div>
+      <div class="row"><div class="field "><label for="home-phone">เบอร์โทรศัพท์บ้าน :</label><input id="home-phone" type="tel"></div><div class="field "><label for="office-phone">เบอร์โทรศัพท์ที่ทำงาน :</label><input id="office-phone" type="tel"></div><div class="field "><label for="mobile">เบอร์โทรศัพท์มือถือ :</label><input id="mobile" type="tel"></div><div class="field "><label for="email">Email :</label><input id="email" type="email"></div></div>
+      <div class="occupation"><div class="row"><div class="field "><label for="occupation">อาชีพ :</label><select id="occupation" ><option>•••โปรดระบุ•••</option><option>พนักงานสำนักงาน (ตัวอย่าง)</option><option>ค้าขาย (ตัวอย่าง)</option></select></div><div class="field "><label for="occupation-level">ระดับอาชีพ :</label><select id="occupation-level" ><option>•••โปรดระบุ•••</option><option>ระดับ 1 (ตัวอย่าง)</option><option>ระดับ 2 (ตัวอย่าง)</option></select></div></div></div>
+    </div>
+    
+<div class="addresses">
+  <nav class="tabs" id="address-tabs" aria-label="ประเภทที่อยู่"><a href="#insured/registered" aria-current="page">ที่อยู่ตามบัตรประชาชนของผู้เอาประกัน</a>
+<a href="#insured/work">ที่อยู่ที่ทำงานของผู้เอาประกัน</a>
+<a href="#insured/contact">ที่อยู่ที่สามารถติดต่อได้ (ที่อยู่ที่ส่งเอกสาร) ของผู้เอาประกัน</a></nav>
+  <div class="address-body">
+    <fieldset id="registered-address">
+      <legend>ที่อยู่ตามบัตรประชาชนของผู้เอาประกัน</legend>
+      <div class="row"><div class="field "><label for="street-number">ที่อยู่ เลขที่ :</label><input id="street-number" ></div><div class="field span-two"><label for="place">ชื่อสถานที่ :</label><input id="place" ></div><div class="field "><label for="village">หมู่บ้าน :</label><input id="village" ></div></div>
+      <div class="row"><div class="field "><label for="moo">หมู่ :</label><div class="input-group short-inputs"><input id="moo" > <label for="floor">ชั้น :</label> <input id="floor" ></div></div><div class="field "><label for="soi">ซอย :</label><input id="soi" ></div><div class="field "><label for="road">ถนน :</label><input id="road" ></div></div>
+      <div class="row"><div class="field "><label for="province">จังหวัด :</label><select id="province" ><option>•••โปรดระบุ•••</option><option>กรุงเทพมหานคร</option></select></div><div class="field "><label for="district">อำเภอ :</label><select id="district" disabled><option>•••โปรดระบุ•••</option><option>เขตบางรัก</option></select></div><div class="field "><label for="subdistrict">ตำบล :</label><select id="subdistrict" disabled><option>•••โปรดระบุ•••</option><option>แขวงสีลม</option></select></div><div class="field"><span class="label">รหัสไปรษณีย์ :</span><span><output id="postcode" aria-live="polite"></output></span></div></div>
+      <div class="row"><div class="field "><label for="address-phone-1">เบอร์โทรศัพท์ (1) :</label><input id="address-phone-1" type="tel"></div><div class="field "><label for="address-phone-2">เบอร์โทรศัพท์ (2) :</label><input id="address-phone-2" type="tel"></div></div>
+    </fieldset>
+    <section id="pending-address" hidden>
+      <h2 id="pending-address-title"></h2>
+      <p>รอเพิ่มฟอร์มที่อยู่จากภาพตัวอย่าง</p>
+    </section>
+  </div>
+</div>
+  </div></div>
+  <div class="actions between"><a class="back" href="#application">ย้อนกลับ</a><a class="next" href="#payer">ถัดไป</a></div>
+</section>
+
+<section data-screen="payer" hidden>
+  <div class="panel"><div class="form-content">
+    <h1 class="section-title">ข้อมูลผู้ชำระเบี้ย</h1>
+    <div class="personal">
+      <div class="row"><div class="field span-two"><label for="relationship">ความสัมพันธ์กับผู้เอาประกัน :</label><select id="relationship"><option>•••โปรดระบุ•••</option><option>ตนเอง</option><option>คู่สมรส</option><option>บิดา/มารดา</option><option>อื่น ๆ</option></select></div></div>
+      <div class="row"><div class="field "><label for="payer-prefix">คำนำหน้า :</label><select id="payer-prefix"><option>•••โปรดระบุ•••</option><option>คุณ</option><option>นาย</option><option>นาง</option><option>นางสาว</option></select></div><div class="field "><label for="payer-first">ชื่อ :</label><input id="payer-first" ></div><div class="field "><label for="payer-last">นามสกุล :</label><input id="payer-last" ></div></div>
+      <div class="row"><div class="field span-two identity"><span class="label"><label id="payer-card-label"><input type="radio" name="identity-3" data-kind="card" checked> เลขที่บัตรประชาชน</label> :</span><div class="input-group"><input id="3-card" aria-labelledby="payer-card-label" inputmode="numeric" maxlength="13" autocomplete="off"><button type="button" id="check-payer-id">ตรวจสอบ</button></div></div></div>
+      <div class="row"><div class="field span-two identity"><span class="label"><label id="payer-passport-label"><input type="radio" name="identity-3" data-kind="passport"> เลขที่ Passport</label> :</span><div class="input-group"><input id="3-passport" aria-labelledby="payer-passport-label" maxlength="20" disabled></div></div></div>
+      <p id="check-payer-result" role="status" hidden></p>
+      <div class="row"><div class="field "><label for="payer-dob">วันเกิด :</label><input id="payer-dob" class="date" placeholder="วว/ดด/ปปปป"></div></div>
+      <div class="occupation"><div class="row"><div class="field "><label for="payer-occupation">อาชีพ :</label><select id="payer-occupation"><option>•••โปรดระบุ•••</option><option>พนักงานสำนักงาน (ตัวอย่าง)</option><option>ค้าขาย (ตัวอย่าง)</option></select></div><div class="field "><label for="payer-occupation-level">ระดับอาชีพ :</label><select id="payer-occupation-level"><option>•••โปรดระบุ•••</option><option>ระดับ 1 (ตัวอย่าง)</option><option>ระดับ 2 (ตัวอย่าง)</option></select></div></div></div>
+      <div class="row"><div class="field "><label for="payer-mobile">เบอร์โทรศัพท์มือถือ :</label><input id="payer-mobile" type="tel"></div><div class="field "><label for="payer-email">Email :</label><input id="payer-email" type="email"></div></div>
+    </div>
+    <div class="addresses">
+      <nav class="tabs" id="payer-address-tabs" aria-label="ประเภทที่อยู่ผู้ชำระเบี้ย">
+        <a href="#payer/contact" aria-current="page">ที่อยู่ที่สามารถติดต่อได้</a>
+        <a href="#payer/work">ที่อยู่ที่ทำงานของผู้ชำระเบี้ย</a>
+      </nav>
+      <div class="address-body">
+        <div id="payer-contact">
+          <div class="input-group"><button type="button" id="new-address">+ เพิ่มที่อยู่ใหม่</button><button type="button" id="copy-address">คัดลอกตามที่อยู่ที่สามารถติดต่อได้ของผู้เอาประกัน</button></div>
+          <p id="address-status" role="status" hidden></p>
+          
+<fieldset id="payer-contact-address">
+  <legend>ที่อยู่ที่สามารถติดต่อได้</legend>
+  <div class="row"><div class="field "><label for="payer-number">ที่อยู่ เลขที่ :</label><input id="payer-number" ></div><div class="field span-two"><label for="payer-place">ชื่อสถานที่ :</label><input id="payer-place" ></div><div class="field "><label for="payer-village">หมู่บ้าน :</label><input id="payer-village" ></div></div>
+  <div class="row"><div class="field "><label for="payer-moo">หมู่ :</label><div class="input-group short-inputs"><input id="payer-moo" > <label for="payer-floor">ชั้น :</label> <input id="payer-floor" ></div></div><div class="field "><label for="payer-soi">ซอย :</label><input id="payer-soi" ></div><div class="field "><label for="payer-road">ถนน :</label><input id="payer-road" ></div></div>
+  <div class="row"><div class="field "><label for="payer-province">จังหวัด :</label><select id="payer-province"><option>•••โปรดระบุ•••</option><option>กรุงเทพมหานคร</option></select></div><div class="field "><label for="payer-district">อำเภอ :</label><select id="payer-district"><option>•••โปรดระบุ•••</option><option>เขตบางรัก</option></select></div><div class="field "><label for="payer-subdistrict">ตำบล :</label><select id="payer-subdistrict"><option>•••โปรดระบุ•••</option><option>แขวงสีลม</option></select></div><div class="field"><span class="label">รหัสไปรษณีย์ :</span><output id="payer-postcode" aria-live="polite"></output></div></div>
+  <div class="row"><div class="field "><label for="payer-phone-1">เบอร์โทรศัพท์ (1) :</label><input id="payer-phone-1" type="tel"></div><div class="field "><label for="payer-phone-2">เบอร์โทรศัพท์ (2) :</label><input id="payer-phone-2" type="tel"></div></div>
+</fieldset>
+        </div>
+        <section id="payer-work" hidden><h2>ที่อยู่ที่ทำงานของผู้ชำระเบี้ย</h2><p>รอเพิ่มฟอร์มที่อยู่จากภาพตัวอย่าง</p></section>
+      </div>
+    </div>
+  </div></div>
+  <div class="actions between"><a class="back" href="#insured">ย้อนกลับ</a><a class="next" href="#payment">ถัดไป</a></div>
+</section>
+
+<section data-screen="payment" hidden>
+  <div class="panel"><div class="form-content">
+    <h1 class="section-title">ข้อมูลการชำระเบี้ย</h1>
+    <div class="row"><div class="field "><label for="payment-premium">เบี้ยประกัน :</label><input id="payment-premium" value="140.00" disabled></div><div class="field "><label for="payment-frequency">ประเภทการชำระ :</label><select id="payment-frequency" disabled><option>รายเดือน</option></select></div></div>
+    <div class="row"><div class="field "><label for="payment-method">วิธีการชำระงวดถัดไป :</label><select id="payment-method"><option>•••โปรดระบุ•••</option><option>โอนเงิน (ตัวอย่าง)</option><option>หักบัญชีธนาคาร (ตัวอย่าง)</option></select></div></div>
+  </div></div>
+  <div class="actions between"><a class="back" href="#payer">ย้อนกลับ</a><a class="next" href="#beneficiary">ถัดไป</a></div>
+</section>
+
+<section data-screen="beneficiary" hidden>
+  <div class="panel beneficiary-panel">
+    <div class="form-content">
+      <h1 class="section-title beneficiary-title">ข้อมูลผู้รับผลประโยชน์</h1>
+      <table class="beneficiary-table" aria-label="รายชื่อผู้รับผลประโยชน์">
+        <colgroup><col style="width:3%"><col style="width:21%"><col style="width:9%"><col style="width:10%"><col style="width:22%"><col style="width:21%"><col style="width:14%"></colgroup>
+        <thead><tr><th scope="col" aria-label="เลือก"></th><th scope="col">คำนำหน้าชื่อ</th><th scope="col">ชื่อ</th><th scope="col">สกุล</th><th scope="col">เบอร์โทรศัพท์</th><th scope="col">ความสัมพันธ์</th><th scope="col">ส่วนแบ่ง</th></tr></thead>
+        <tbody id="beneficiary-rows"><tr><td colspan="7">ไม่พบข้อมูล.</td></tr></tbody>
+      </table>
+      <div class="beneficiary-buttons">
+        <button type="button" id="beneficiary-add">เพิ่ม</button>
+        <button type="button" id="beneficiary-edit" disabled>แก้ไข</button>
+        <button type="button" id="beneficiary-delete" disabled>ลบ</button>
+      </div>
+      <p class="screen-reader" id="beneficiary-notice" role="status"></p>
+    </div>
+  </div>
+  <div class="actions between"><a class="back" href="#payment">ย้อนกลับ</a><a class="next" href="#health">ถัดไป</a></div>
+</section>
+
+<dialog class="beneficiary-dialog" id="beneficiary-dialog" aria-labelledby="beneficiary-dialog-title">
+  <form id="beneficiary-form" class="form-content" autocomplete="off">
+    <h2 class="section-title beneficiary-title" id="beneficiary-dialog-title">รายละเอียดผู้รับผลประโยชน์</h2>
+    <div class="beneficiary-form-body">
+      <div class="row"><div class="field span-two"><label for="beneficiary-relationship">ความสัมพันธ์ :</label><select id="beneficiary-relationship" name="relationship" required autofocus><option value="">•••โปรดระบุ•••</option><option>คู่สมรส</option><option>บิดา</option><option>มารดา</option><option>บุตร</option><option>พี่น้อง</option><option>อื่น ๆ</option></select></div></div>
+      <div class="row"><div class="field span-two"><label for="beneficiary-card">รหัสบัตรประชาชน :</label><div class="input-group beneficiary-card"><input id="beneficiary-card" name="card" inputmode="numeric" maxlength="13"><button type="button" id="beneficiary-check">ตรวจสอบ</button><span id="beneficiary-check-result" role="status"></span></div></div></div>
+      <div class="row"><div class="field "><label for="beneficiary-prefix">คำนำหน้าชื่อ :</label><select id="beneficiary-prefix" name="prefix" ><option value="">•••โปรดระบุ•••</option><option>คุณ</option><option>นาย</option><option>นาง</option><option>นางสาว</option></select></div><div class="field "><label for="beneficiary-first">ชื่อ :</label><input id="beneficiary-first" name="first" required></div><div class="field "><label for="beneficiary-last">สกุล :</label><input id="beneficiary-last" name="last" required></div></div>
+      <div class="row"><div class="field "><label for="beneficiary-phone">เบอร์โทรศัพท์ :</label><input id="beneficiary-phone" name="phone" type="tel"></div><div class="field"><label for="beneficiary-share">ส่วนแบ่ง :</label><div class="input-group"><input id="beneficiary-share" name="share" type="number" min="1" max="100" step="any" value="100" required><span>%</span></div></div></div>
+      <div class="row"><div class="field full-row"><label for="beneficiary-details">รายละเอียด :</label><input id="beneficiary-details" name="details" ></div></div>
+      <div class="row"><label class="address-toggle"><input type="checkbox" id="beneficiary-enable-address" name="enableAddress"> ระบุที่อยู่ :</label></div>
+    <fieldset class="beneficiary-address" id="beneficiary-address" aria-label="ที่อยู่ผู้รับผลประโยชน์" disabled>
+      <div class="row"><div class="field "><label for="beneficiary-number">ที่อยู่ เลขที่ :</label><input id="beneficiary-number" name="number" ></div><div class="field span-two"><label for="beneficiary-organization">ชื่อหน่วยงาน :</label><input id="beneficiary-organization" name="organization" ></div><div class="field "><label for="beneficiary-village">หมู่บ้าน :</label><input id="beneficiary-village" name="village" ></div></div>
+      <div class="row"><div class="field"><label for="beneficiary-moo">หมู่ :</label><div class="input-group short-inputs"><input id="beneficiary-moo" name="moo"><label for="beneficiary-floor">ชั้น :</label><input id="beneficiary-floor" name="floor"></div></div><div class="field "><label for="beneficiary-soi">ซอย :</label><input id="beneficiary-soi" name="soi" ></div><div class="field "><label for="beneficiary-road">ถนน :</label><input id="beneficiary-road" name="road" ></div></div>
+      <div class="row"><div class="field "><label for="beneficiary-province">จังหวัด :</label><select id="beneficiary-province" name="province" ><option value="">•••โปรดระบุ•••</option><option>กรุงเทพมหานคร</option></select></div><div class="field "><label for="beneficiary-district">อำเภอ :</label><select id="beneficiary-district" name="district" ><option value="">•••โปรดระบุ•••</option><option>เขตบางรัก</option></select></div><div class="field "><label for="beneficiary-subdistrict">ตำบล :</label><select id="beneficiary-subdistrict" name="subdistrict" ><option value="">•••โปรดระบุ•••</option><option>แขวงสีลม</option></select></div><div class="field"><span class="label">รหัสไปรษณีย์ :</span><output id="beneficiary-postcode" aria-live="polite"></output></div></div>
+      <div class="row"><div class="field "><label for="beneficiary-phone1">เบอร์โทรศัพท์ (1) :</label><input id="beneficiary-phone1" name="phone1" type="tel"></div><div class="field "><label for="beneficiary-phone2">เบอร์โทรศัพท์ (2) :</label><input id="beneficiary-phone2" name="phone2" type="tel"></div></div>
+    </fieldset>
+    <div class="beneficiary-buttons">
+      <button type="submit">บันทึก</button>
+      <button type="button" id="beneficiary-cancel">ยกเลิก</button>
+    </div>
+    </div>
+  </form>
+</dialog>
+
+<section data-screen="health" hidden>
+  <div class="panel"><div class="form-content health-content">
+    <h1 class="section-title">แถลงสุขภาพ</h1>
+    <section class="health-question" data-question="1" aria-labelledby="health-question-1">
+      <h2 id="health-question-1">1. ผู้ขอเอาประกันภัย หรือบิดา - มารดา หรือพี่น้อง หรือบุตร เคยเป็น หรือเสียชีวิตเนื่องจากโรคมะเร็งหรือไม่ ?</h2>
+      <div class="health-answer"><label><input type="radio" name="health-1" value="no"> ไม่เคย</label><label><input type="radio" name="health-1" value="yes"> เคย</label></div>
+      
+    </section>
+    <section class="health-question" data-question="2" aria-labelledby="health-question-2">
+      <h2 id="health-question-2">2. ในช่วงระยะเวลา 5 ปีที่ผ่านมาผู้ขอเอาประกันภัยเคยได้รับการผ่าตัดหรือไม่ ?</h2>
+      <div class="health-answer"><label><input type="radio" name="health-2" value="no"> ไม่เคย</label><label><input type="radio" name="health-2" value="yes"> เคย</label><label for="health-detail-2">สาเหตุของการผ่าตัด / เมื่อ (เดือน/ปี) / ชื่อสถานพยาบาล</label><textarea id="health-detail-2" data-when-yes rows="1" disabled></textarea></div>
+      
+    </section>
+    <section class="health-question" data-question="3" aria-labelledby="health-question-3">
+      <h2 id="health-question-3">3. ผู้ขอเอาประกันภัยเคยได้รับการรักษาจากแพทย์ด้วยโรคประจำตัวหรือไม่ ?</h2>
+      <div class="health-answer"><label><input type="radio" name="health-3" value="no"> ไม่เคย</label><label><input type="radio" name="health-3" value="yes"> เคย</label><label for="health-detail-3">โปรดระบุโรค / รักษาที่โรงพยาบาล / เมื่อ (เดือน/ปี)</label><textarea id="health-detail-3" data-when-yes rows="1" disabled></textarea></div>
+      
+    </section>
+    <section class="health-question" data-question="4" aria-labelledby="health-question-4">
+      <h2 id="health-question-4">4. ภายในระยะเวลา 5 ปีที่ผ่านมาจนถึงปัจจุบัน ท่านเคยได้รับเชื้อ หรือมีอาการ หรือเคยได้รับการรักษา หรือขณะนี้รับการรักษาอยู่ หรือเคยได้รับการบอกเล่าจากแพทย์ด้วยโรคต่อไปนี้หรือไม่ ? (สามารถเลือกได้มากกว่า 1 ข้อ)</h2>
+      <div class="health-answer"><label><input type="radio" name="health-4" value="no"> ไม่เคย</label><label><input type="radio" name="health-4" value="yes"> เคย</label></div>
+      <div class="health-conditions" aria-label="โรคที่ระบุได้มากกว่าหนึ่งข้อ"><label><input type="checkbox" data-when-yes disabled> มะเร็ง เนื้องอก ก้อนเนื้อ ตุ่มเนื้อ ซีสต์ ถุงน้ำ ทั้งภายในและภายนอกร่างกาย</label>
+<label><input type="checkbox" data-when-yes disabled> โรคหลอดเลือดสมอง (Stroke) โรคเกี่ยวกับสมองผิดปกติ โรคลมชัก</label>
+<label><input type="checkbox" data-when-yes disabled> โรคหัวใจ หรือมีอาการเจ็บหน้าอก คลื่นหัวใจผิดปกติ ใจสั่น หัวใจเต้นผิดจังหวะ</label>
+<label><input type="checkbox" data-when-yes disabled> โรคเบาหวานที่ต้องฉีดอินซูลินหรือทานยารักษา หรือ น้ำตาลในเลือดเกิน 100 mg/dL</label>
+<label><input type="checkbox" data-when-yes disabled> โรคความดันโลหิตสูงที่ต้องทานยารักษาหรือความดันโลหิตเกิน 130/80 mmHg</label>
+<label><input type="checkbox" data-when-yes disabled> โรคไขมันในเลือดสูง คอเลสเตอรอลมากกว่า 200 mg/dL ไตรกลีเซอไรด์มากกว่า 150 mg/dL ไขมันเลวมากกว่า 130 mg/dL</label>
+<label><input type="checkbox" data-when-yes disabled> โรคไตเรื้อรัง (ยังต้องรักษาต่อเนื่อง) หรือไตวาย ตัวบวม โปรตีนรั่วในปัสสาวะ</label>
+<label><input type="checkbox" data-when-yes disabled> วัณโรคปอด น้ำท่วมปอด ปอดอุดกั้นเรื้อรัง พังผืดในปอด โรคปอดอักเสบเรื้อรัง (รักษาเกิน 1 เดือน)</label>
+<label><input type="checkbox" data-when-yes disabled> โรคไวรัสตับอักเสบและพาหะชนิด B,C,D,E หรือโรคตับแข็ง ตับอักเสบ ตัวเหลือง ตาเหลือง มีน้ำในช่องท้อง</label>
+<label><input type="checkbox" data-when-yes disabled> นิ่วทุกชนิด</label>
+<label><input type="checkbox" data-when-yes disabled> โรคเอสแอลอี (SLE) โรครูมาตอยด์ กล้ามเนื้ออ่อนแรง หรือโรคเกี่ยวกับระบบภูมิคุ้มกัน</label>
+<label><input type="checkbox" data-when-yes disabled> โรคหลอดเลือดดำอุดตัน (DVT) มีประวัติลิ่มเลือดอุดตัน มีประวัติทานยาละลายลิ่มเลือด</label>
+<label><input type="checkbox" data-when-yes disabled> ลำไส้ใหญ่อักเสบเรื้อรัง หรือโรคริดสีดวงทวารอักเสบเรื้อรัง (รักษาเกิน 1 เดือน)</label>
+<label><input type="checkbox" data-when-yes disabled> โรคเอดส์ หรือมีเลือดบวกต่อไวรัส HIV หรือติดเชื้อเอชพีวี (HPV) เซลล์ปากมดลูกผิดปกติ หรือปากมดลูกช่องคลอดอักเสบเรื้อรัง</label>
+<label><input type="checkbox" data-when-yes disabled> พิการ (ตาบอด หูหนวก)</label></div>
+    </section>
+    <section class="health-question" data-question="5" aria-labelledby="health-question-5">
+      <h2 id="health-question-5">5. ท่านเคยสูบบุหรี่และโรคที่เกี่ยวกับการสูบบุหรี่ ?</h2>
+      <div class="health-answer"><label><input type="radio" name="health-5" value="no"> ไม่สูบ</label><label><input type="radio" name="health-5" value="yes"> สูบ</label></div>
+      <div class="smoking-row" data-smoking-row>
+ <label><input type="checkbox" data-when-yes data-smoking-toggle disabled> สูบบุหรี่มวน วันละ</label>
+ <input type="number" aria-label="จำนวนสูบบุหรี่มวนต่อวัน" min="0" data-smoking-detail disabled><span>มวน/วัน</span>
+ <label for="health-cigarette-years">สูบเป็นเวลานาน</label><input id="health-cigarette-years" type="number" min="0" data-smoking-detail disabled><span>ปี</span>
+ <label for="health-cigarette-condition">โรค</label><textarea id="health-cigarette-condition" rows="1" data-smoking-detail disabled></textarea>
+ </div><div class="smoking-row" data-smoking-row>
+ <label><input type="checkbox" data-when-yes data-smoking-toggle disabled> สูบบุหรี่ไฟฟ้า วันละ</label>
+ <input type="number" aria-label="จำนวนสูบบุหรี่ไฟฟ้าต่อวัน" min="0" data-smoking-detail disabled><span>พัฟ/วัน</span>
+ <label for="health-vape-years">สูบเป็นเวลานาน</label><input id="health-vape-years" type="number" min="0" data-smoking-detail disabled><span>ปี</span>
+ <label for="health-vape-condition">โรค</label><textarea id="health-vape-condition" rows="1" data-smoking-detail disabled></textarea>
+ </div>
+    </section>
+    <section class="health-question" data-question="6" aria-labelledby="health-question-6">
+      <h2 id="health-question-6">6. ท่านเคยดื่มสุรา หรือสิ่งมึนเมา และโรคที่เกี่ยวกับการดื่มสุรา พิษสุราเรื้อรังหรือไม่ ?</h2>
+      <div class="health-answer"><label><input type="radio" name="health-6" value="no"> ไม่ดื่ม</label><label><input type="radio" name="health-6" value="yes"> ดื่ม</label><div class="input-group"><label for="health-drink-count">จำนวน</label><input id="health-drink-count" type="number" min="0" data-when-yes disabled><span>ครั้ง / สัปดาห์</span></div><div class="input-group drink-condition"><label for="health-drink-condition">โรค</label><textarea id="health-drink-condition" rows="1" data-when-yes disabled></textarea></div></div>
+      
+    </section>
+    <section class="health-question" data-question="7" aria-labelledby="health-question-7">
+      <h2 id="health-question-7">7. ท่านเคยเสพสารเสพติดใดๆ หรือเกี่ยวกับการค้ายาเสพติด หรือเคยต้องโทษคดีเกี่ยวกับการเสพติดหรือไม่ ?</h2>
+      <div class="health-answer"><label><input type="radio" name="health-7" value="no"> ไม่เคย</label><label><input type="radio" name="health-7" value="yes"> เคย</label><label for="health-detail-7">ถ้าเคยระบุรายละเอียด</label><textarea id="health-detail-7" data-when-yes rows="1" disabled></textarea></div>
+      
+    </section>
+    <section class="health-question" data-question="8" aria-labelledby="health-question-8">
+      <h2 id="health-question-8">8. ท่านเคยถูกปฏิเสธการขอเอาประกันชีวิต หรือประกันภัยอุบัติเหตุ หรือประกันสุขภาพ หรือประกันภัยโรคร้ายแรง หรือปฏิเสธการต่ออายุสัญญาประกันภัย หรือถูกเรียกเก็บเบี้ยประกันภัยเพิ่ม สำหรับการประกันภัยดังกล่าวหรือไม่ ?</h2>
+      <div class="health-answer"><label><input type="radio" name="health-8" value="no"> ไม่เคย</label><label><input type="radio" name="health-8" value="yes"> เคย</label><label for="health-detail-8">โปรดให้รายละเอียด / บริษัท / สาเหตุ</label><textarea id="health-detail-8" data-when-yes rows="1" disabled></textarea></div>
+      
+    </section>
+  </div></div>
+  <div class="actions between"><a class="back" href="#beneficiary">ย้อนกลับ</a><a class="next" href="#documents">ถัดไป</a></div>
+</section>
+<section data-screen="documents" hidden>
+  <div class="panel"><div class="form-content document-content">
+    <h1 class="section-title muted-title">ความประสงค์และเปิดเผยข้อมูลเบี้ยต่อสรรพากร</h1>
+    <div class="tax-choices" role="group" aria-label="ความประสงค์เปิดเผยข้อมูลเบี้ยต่อสรรพากร">
+      <label><input type="radio" name="tax-consent" value="yes"> มีความประสงค์</label>
+      <label><input type="radio" name="tax-consent" value="no"> ไม่มีความประสงค์</label>
+    </div>
+
+    <h2 class="section-title">การให้ความยินยอมการเก็บ รวบรวม ใช้เปิดเผยข้อมูลส่วนบุคคล</h2>
+    <button type="button" id="pdpa-info" class="pdpa-button">ข้อมูล PDPA</button>
+
+    <h2 class="section-title muted-title" id="document-list-title">รายการเอกสาร</h2>
+    <div class="tabs"><a href="#documents" aria-current="page">รายการเอกสารทั้งหมด</a></div>
+    <div class="document-list">
+      <table class="legacy-table document-table" aria-labelledby="document-list-title">
+        <colgroup><col style="width:6%"><col style="width:24%"><col style="width:33%"><col style="width:13%"><col style="width:8%"><col style="width:16%"></colgroup>
+        <thead><tr><th scope="col" aria-label="เลือก"></th><th scope="col">รหัสเอกสาร</th><th scope="col">ประเภท</th><th scope="col">รายละเอียด</th><th scope="col">Scan</th><th scope="col">จำนวนเอกสาร</th></tr></thead>
+        <tbody><tr id="document-row">
+          <td><button type="button" class="link-button" id="document-select" aria-pressed="false">เลือก</button></td>
+          <td>CADOC-DEMO-0001</td><td>ขอความคุ้มครอง NewApp (CA)</td><td id="document-detail"></td>
+          <td><button type="button" id="document-scan">Scan</button></td>
+          <td><button type="button" id="document-count">จำนวนเอกสาร : 0</button></td>
+        </tr></tbody>
+        <tfoot aria-hidden="true"><tr><td></td><td></td><td></td><td></td><td></td><td></td></tr></tfoot>
+      </table>
+      <div class="document-refresh"><span id="document-status" role="status"></span><button type="button" id="document-refresh">Refresh</button></div>
+    </div>
+  </div></div>
+  <div class="actions between document-actions">
+    <a class="back" href="#health">ย้อนกลับ</a>
+    <div class="input-group">
+      <label for="document-branch">ส่งคิวให้สาขา :</label>
+      <select id="document-branch"><option>สำนักงานใหญ่</option><option>สาขาตัวอย่าง</option></select>
+    </div>
+    <button type="button" id="document-submit">บันทึกและส่งพิจารณา</button>
+  </div>
+</section>
+
+<dialog id="document-dialog" class="document-dialog" aria-labelledby="document-dialog-title">
+  <h2 id="document-dialog-title" class="section-title"></h2>
+  <p id="document-dialog-text"></p>
+  <ul id="document-files" hidden></ul>
+  <form method="dialog" class="input-group">
+    <button type="submit" value="add" id="document-scan-confirm" hidden>เพิ่มเอกสารตัวอย่าง</button>
+    <button type="submit" value="close">ปิด</button>
+  </form>
+</dialog>
+<section class="panel pending" id="pending-screen" hidden>
+  <h1 id="pending-title"></h1><p>รอเพิ่มหน้าจอจากภาพตัวอย่าง</p>
+  <a href="#payment">กลับไปหน้าการชำระเบี้ย</a>
+</section>
+
+<section data-screen="applications" class="application-search" hidden>
+  <h1 class="section-title muted-title" id="application-search-title" tabindex="-1">ค้นหารายการ</h1>
+  <form id="application-search-form" autocomplete="off">
+    <div class="application-search-row">
+      <label for="search-branch">สาขา :</label>
+      <select id="search-branch"><option value="">ทั้งหมด</option><option>สำนักงานใหญ่</option><option>สาขาตัวอย่าง</option></select>
+      <label for="search-name">ชื่อ-นามสกุล :</label><input id="search-name" type="search">
+    </div>
+    <div class="application-search-row">
+      <span class="application-search-label" id="search-period-label">วันที่เริ่มคุ้มครอง :</span>
+      <div class="input-group search-period" role="group" aria-labelledby="search-period-label">
+        <select id="search-month" aria-label="เดือนเริ่มคุ้มครอง"><option value="1">ม.ค.</option><option value="2">ก.พ.</option><option value="3">มี.ค.</option><option value="4">เม.ย.</option><option value="5">พ.ค.</option><option value="6">มิ.ย.</option><option value="7">ก.ค.</option><option value="8">ส.ค.</option><option value="9">ก.ย.</option><option value="10">ต.ค.</option><option value="11">พ.ย.</option><option value="12" selected>ธ.ค.</option></select>
+        <select id="search-year" aria-label="ปีเริ่มคุ้มครอง"><option>2568</option><option selected>2569</option><option>2570</option></select>
+      </div>
+    </div>
+    <div class="application-search-row">
+      <span class="application-search-label" id="search-status-label">สถานะ :</span>
+      <div class="search-statuses" role="group" aria-labelledby="search-status-label">
+        <label><input id="search-all-statuses" type="checkbox" checked> ทั้งหมด</label>
+        <label><input type="checkbox" name="search-status" value="0" checked> บันทึกลูกค้าใหม่</label>
+        <label><input type="checkbox" name="search-status" value="1" checked> ส่งตรวจเอกสารและคัดกรอง</label>
+        <label><input type="checkbox" name="search-status" value="2" checked> ตรวจเอกสาร ไม่ผ่าน</label>
+        <label><input type="checkbox" name="search-status" value="3" checked> ตรวจเอกสาร ผ่าน</label>
+        <label><input type="checkbox" name="search-status" value="4" checked> ยกเลิกก่อน DCR</label>
+        <label><input type="checkbox" name="search-status" value="5" checked> ปกติ</label>
+        <label><input type="checkbox" name="search-status" value="6" checked> มีกำหนดยกเลิก</label>
+        <label><input type="checkbox" name="search-status" value="7" checked> ยกเลิก</label>
+      </div>
+    </div>
+    <div class="application-search-row find-row">
+      <label for="search-query">ค้นหาจาก :</label>
+      <input id="search-query" type="search" placeholder="Application ID , ชื่อ - นามสกุลผู้เอาประกัน">
+      <button type="submit" class="application-find">ค้นหา</button>
+    </div>
+  </form>
+  <h2 class="application-search-subtitle" id="application-list-title">รายละเอียดรายการ</h2>
+  <p id="application-search-status" role="status" hidden></p>
+  <div id="application-search-results" aria-labelledby="application-list-title" hidden>
+    <table class="application-summary" aria-label="จำนวนใบสมัครตามสถานะ">
+      <thead><tr><th scope="col">บันทึกลูกค้าใหม่</th><th scope="col">ส่งตรวจเอกสารและคัดกรอง</th><th scope="col">ตรวจเอกสาร ไม่ผ่าน</th><th scope="col">ตรวจเอกสาร ผ่าน</th><th scope="col">ยกเลิกก่อน DCR</th><th scope="col">ปกติ</th><th scope="col">มีกำหนดยกเลิก</th><th scope="col">ยกเลิก</th><th scope="col">รวมทั้งหมด</th></tr></thead>
+      <tbody><tr id="application-search-counts"></tr></tbody>
+    </table>
+    <table class="document-table application-results-table" aria-label="รายการ Application ที่ค้นพบ">
+      <thead><tr><th scope="col">Application ID</th><th scope="col">Application อ้างอิง</th><th scope="col">งวดความคุ้มครอง</th><th scope="col">ชื่อ - นามสกุล ผู้เอาประกัน</th><th scope="col">ชื่อ - นามสกุล ผู้ชำระเบี้ย</th><th scope="col">ผู้แทน</th><th scope="col">สาขา</th><th scope="col">สถานะ Application</th><th scope="col">รายละเอียด</th><th scope="col" aria-label="แก้ไข"></th></tr></thead>
+      <tbody id="application-search-rows"></tbody>
+      <tfoot aria-hidden="true"><tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr></tfoot>
+    </table>
+  </div>
+  <a href="#application" class="new-application">+ บันทึก NewApp</a>
+</section>
+
+<dialog id="application-details" class="document-dialog" aria-labelledby="application-details-title">
+  <h2 class="section-title" id="application-details-title">รายละเอียด Application</h2>
+  <dl id="application-details-body"></dl>
+  <form method="dialog" class="input-group"><button type="submit">ปิด</button></form>
+</dialog>
+</main>
+<footer>© ระบบงานประกันตัวอย่าง | เว็บไซต์สาธิต</footer>
+<script>
+const byId = id => document.getElementById(id);
+const tabs = [...document.querySelectorAll("#main-tabs a")];
+const screens = [...document.querySelectorAll("[data-screen]")];
+const addressTabs = {
+  insured: [...byId("address-tabs").querySelectorAll("a")],
+  payer: [...byId("payer-address-tabs").querySelectorAll("a")]
+};
+
+function markCurrent(links, active) {
+  for (const link of links) {
+    if (link === active) link.setAttribute("aria-current", "page");
+    else link.removeAttribute("aria-current");
+  }
+}
+
+function showScreen() {
+  const [page, address] = location.hash.slice(1).split("/");
+  const tab = tabs.find(link => link.hash === "#" + page) ?? tabs[0];
+  const isApplicationSearch = page === "applications";
+  const route = isApplicationSearch ? page : tab.hash.slice(1);
+  const screen = screens.find(item => item.dataset.screen === route);
+  byId("main-tabs").hidden = isApplicationSearch;
+  document.body.classList.toggle("application-search-page", isApplicationSearch);
+  markCurrent(tabs, isApplicationSearch ? null : tab);
+  for (const item of screens) item.hidden = item !== screen;
+  byId("pending-screen").hidden = Boolean(screen);
+  byId("pending-title").textContent = tab.textContent;
+  const title = isApplicationSearch ? "ค้นหารายการ Application" : tab.textContent;
+  document.title = title + " | ระบบงานประกันตัวอย่าง";
+
+  const links = addressTabs[route];
+  if (!links) return;
+  const active = links.find(link => link.hash === "#" + route + "/" + address) ?? links[0];
+  markCurrent(links, active);
+  const isFirst = active === links[0];
+  if (route === "insured") {
+    byId("registered-address").hidden = !isFirst;
+    byId("pending-address").hidden = isFirst;
+    byId("pending-address-title").textContent = active.textContent;
+  } else {
+    byId("payer-contact").hidden = !isFirst;
+    byId("payer-work").hidden = isFirst;
+  }
+}
+
+const editables = [...document.querySelectorAll("[data-shared]")];
+for (const input of editables) {
+  input.addEventListener("input", () => {
+    for (const other of editables) {
+      if (input !== other && input.dataset.shared === other.dataset.shared) {
+        other.value = input.value;
+      }
+    }
+  });
+}
+
+function setStatus(id, message = "") {
+  const output = byId(id);
+  output.textContent = message;
+  output.hidden = !message;
+}
+
+function chooseIdentity(pages, kind) {
+  for (const page of pages) {
+    for (const radio of document.querySelectorAll('[name="identity-' + page + '"]')) {
+      radio.checked = radio.dataset.kind === kind;
+      byId(page + "-" + radio.dataset.kind).disabled = !radio.checked;
+    }
+  }
+  setStatus(pages.includes(3) ? "check-payer-result" : "check-result");
+}
+
+for (const page of [1, 2, 3]) {
+  for (const radio of document.querySelectorAll('[name="identity-' + page + '"]')) {
+    radio.addEventListener("change", () => {
+      chooseIdentity(page === 3 ? [3] : [1, 2], radio.dataset.kind);
+    });
+    byId(page + "-" + radio.dataset.kind).addEventListener("input", () => {
+      setStatus(page === 3 ? "check-payer-result" : "check-result");
+    });
+  }
+}
+
+function checkIdentity(page, outputId) {
+  const kind = document.querySelector('[name="identity-' + page + '"]:checked').dataset.kind;
+  const value = byId(page + "-" + kind).value.trim();
+  const valid = kind === "card" ? /^[0-9]{13}$/.test(value) : value.length > 0;
+  setStatus(outputId, valid ? "ผ่านการตรวจสอบรูปแบบเบื้องต้นในระบบจำลอง"
+    : kind === "card" ? "กรอกเลขที่บัตรประชาชนตัวอย่างเป็นตัวเลข 13 หลัก"
+    : "กรอกเลขที่ Passport ตัวอย่าง");
+}
+byId("check-id").addEventListener("click", () => checkIdentity(1, "check-result"));
+byId("check-payer-id").addEventListener("click", () => checkIdentity(3, "check-payer-result"));
+
+function bindAddress(prefix = "", suffix = "") {
+  const get = key => byId(prefix + key + suffix);
+  const province = get("province");
+  const district = get("district");
+  const subdistrict = get("subdistrict");
+  const postcode = get("postcode");
+
+  function update() {
+    district.disabled = province.selectedIndex === 0;
+    if (district.disabled) district.selectedIndex = 0;
+    subdistrict.disabled = district.selectedIndex === 0;
+    if (subdistrict.disabled) subdistrict.selectedIndex = 0;
+    postcode.value = subdistrict.selectedIndex > 0 ? "10500" : "";
+  }
+  for (const select of [province, district, subdistrict]) {
+    select.addEventListener("change", update);
+  }
+  update();
+  return update;
+}
+
+let addressCount = 1;
+const originalAddress = byId("payer-contact-address");
+byId("new-address").addEventListener("click", () => {
+  addressCount += 1;
+  const suffix = "-" + addressCount;
+  const form = originalAddress.cloneNode(true);
+  form.id += suffix;
+  for (const element of form.querySelectorAll("[id]")) element.id += suffix;
+  for (const label of form.querySelectorAll("label[for]")) label.htmlFor += suffix;
+  for (const input of form.querySelectorAll("input")) input.value = "";
+  for (const select of form.querySelectorAll("select")) select.selectedIndex = 0;
+  byId("payer-contact").append(form);
+  bindAddress("payer-", suffix);
+  form.querySelector("input").focus();
+  setStatus("address-status", "เพิ่มแบบฟอร์มที่อยู่ตัวอย่างแล้ว");
+});
+byId("copy-address").addEventListener("click", () => {
+  setStatus("address-status", "ยังไม่มีข้อมูลที่อยู่ติดต่อของผู้เอาประกันสำหรับคัดลอก");
+});
+
+bindAddress();
+bindAddress("payer-");
+
+const beneficiaryForm = byId("beneficiary-form");
+const beneficiaryDialog = byId("beneficiary-dialog");
+const beneficiaryRows = byId("beneficiary-rows");
+const beneficiaryEdit = byId("beneficiary-edit");
+const beneficiaryDelete = byId("beneficiary-delete");
+const beneficiaryAddress = byId("beneficiary-address");
+const beneficiaryAddressToggle = byId("beneficiary-enable-address");
+const updateBeneficiaryLocation = bindAddress("beneficiary-");
+const beneficiaries = [];
+let selectedBeneficiary = null;
+let editingBeneficiary = null;
+let beneficiaryOpener = null;
+
+function selectBeneficiary(index) {
+  selectedBeneficiary = index;
+  beneficiaryEdit.disabled = index === null;
+  beneficiaryDelete.disabled = index === null;
+
+  for (const [rowIndex, row] of [...beneficiaryRows.rows].entries()) {
+    row.toggleAttribute("data-selected", rowIndex === index);
+  }
+}
+
+function renderBeneficiaries() {
+  beneficiaryRows.replaceChildren();
+  selectBeneficiary(null);
+  if (!beneficiaries.length) {
+    const cell = beneficiaryRows.insertRow().insertCell();
+    cell.colSpan = 7;
+    cell.textContent = "ไม่พบข้อมูล.";
+    return;
+  }
+
+  for (const [index, person] of beneficiaries.entries()) {
+    const row = beneficiaryRows.insertRow();
+    const radio = document.createElement("input");
+    radio.type = "radio";
+    radio.name = "beneficiary-selection";
+    radio.setAttribute("aria-label", "เลือก " + person.first + " " + person.last);
+    radio.addEventListener("change", () => selectBeneficiary(index));
+    row.insertCell().append(radio);
+
+    for (const value of [person.prefix, person.first, person.last, person.phone,
+                         person.relationship, person.share + " %"]) {
+      row.insertCell().textContent = value;
+    }
+  }
+}
+
+function updateBeneficiaryAddress() {
+  beneficiaryAddress.disabled = !beneficiaryAddressToggle.checked;
+  updateBeneficiaryLocation();
+}
+
+function openBeneficiary(index, opener) {
+  editingBeneficiary = index;
+  beneficiaryOpener = opener;
+  beneficiaryForm.reset();
+  byId("beneficiary-check-result").textContent = "";
+
+  const person = beneficiaries[index];
+  if (person) {
+    for (const [name, value] of Object.entries(person)) {
+      const control = beneficiaryForm.elements.namedItem(name);
+      if (name === "enableAddress") control.checked = true;
+      else control.value = value;
+    }
+  }
+
+  updateBeneficiaryAddress();
+  beneficiaryDialog.showModal();
+}
+
+byId("beneficiary-add").addEventListener("click", event => openBeneficiary(null, event.currentTarget));
+beneficiaryEdit.addEventListener("click", event => {
+  if (selectedBeneficiary !== null) openBeneficiary(selectedBeneficiary, event.currentTarget);
+});
+beneficiaryDelete.addEventListener("click", () => {
+  if (selectedBeneficiary === null) return;
+  beneficiaries.splice(selectedBeneficiary, 1);
+  renderBeneficiaries();
+  byId("beneficiary-add").focus();
+  byId("beneficiary-notice").textContent = "ลบรายการผู้รับผลประโยชน์แล้ว";
+});
+beneficiaryAddressToggle.addEventListener("change", updateBeneficiaryAddress);
+byId("beneficiary-card").addEventListener("input", () => {
+  byId("beneficiary-check-result").textContent = "";
+});
+byId("beneficiary-check").addEventListener("click", () => {
+  const valid = /^[0-9]{13}$/.test(byId("beneficiary-card").value.trim());
+  byId("beneficiary-check-result").textContent = valid
+    ? "ผ่านการตรวจสอบรูปแบบเบื้องต้น"
+    : "กรอกเลขตัวอย่างให้ครบ 13 หลัก";
+});
+byId("beneficiary-cancel").addEventListener("click", () => beneficiaryDialog.close());
+beneficiaryDialog.addEventListener("close", () => {
+  if (beneficiaryOpener?.disabled) byId("beneficiary-add").focus();
+  else beneficiaryOpener?.focus();
+});
+
+beneficiaryForm.addEventListener("submit", event => {
+  event.preventDefault();
+  const person = Object.fromEntries(new FormData(beneficiaryForm));
+  if (editingBeneficiary === null) beneficiaries.push(person);
+  else beneficiaries[editingBeneficiary] = person;
+  renderBeneficiaries();
+  beneficiaryDialog.close();
+  byId("beneficiary-notice").textContent = "บันทึกรายการผู้รับผลประโยชน์แล้ว";
+});
+
+for (const question of document.querySelectorAll("[data-question]")) {
+  function syncQuestion() {
+    const answeredYes = question.querySelector('input[value="yes"]').checked;
+    for (const control of question.querySelectorAll("[data-when-yes]")) {
+      control.disabled = !answeredYes;
+    }
+    for (const row of question.querySelectorAll("[data-smoking-row]")) {
+      const enabled = answeredYes && row.querySelector("[data-smoking-toggle]").checked;
+      for (const control of row.querySelectorAll("[data-smoking-detail]")) {
+        control.disabled = !enabled;
+      }
+    }
+  }
+  question.addEventListener("change", syncQuestion);
+  syncQuestion();
+}
+
+const mockDocuments = [];
+const documentDialog = byId("document-dialog");
+const documentFiles = byId("document-files");
+const documentScanConfirm = byId("document-scan-confirm");
+
+function openDocumentDialog(title, message, { scan = false, files = false } = {}) {
+  documentDialog.returnValue = "";
+  byId("document-dialog-title").textContent = title;
+  byId("document-dialog-text").textContent = message;
+  documentScanConfirm.hidden = !scan;
+  documentFiles.hidden = !files;
+  documentFiles.replaceChildren();
+  if (files) {
+    for (const name of mockDocuments) {
+      const item = document.createElement("li");
+      item.textContent = name;
+      documentFiles.append(item);
+    }
+  }
+  documentDialog.showModal();
+}
+
+function renderDocumentCount() {
+  byId("document-count").textContent = "จำนวนเอกสาร : " + mockDocuments.length;
+  byId("document-detail").textContent = mockDocuments.length ? "แนบเอกสารตัวอย่างแล้ว" : "";
+}
+
+byId("pdpa-info").addEventListener("click", () => {
+  openDocumentDialog("ข้อมูล PDPA", "หน้าตัวอย่างสำหรับแสดงข้อมูลการเก็บ รวบรวม ใช้ และเปิดเผยข้อมูลส่วนบุคคล");
+});
+byId("document-select").addEventListener("click", event => {
+  const selected = event.currentTarget.getAttribute("aria-pressed") !== "true";
+  event.currentTarget.setAttribute("aria-pressed", selected);
+  byId("document-row").toggleAttribute("data-selected", selected);
+  byId("document-status").textContent = selected ? "เลือกรายการ CADOC-DEMO-0001 แล้ว" : "ยกเลิกการเลือกรายการแล้ว";
+});
+byId("document-scan").addEventListener("click", () => {
+  openDocumentDialog("Scan", "เพิ่มรายการเอกสารจำลองสำหรับ CADOC-DEMO-0001", { scan: true });
+});
+documentDialog.addEventListener("close", () => {
+  if (documentDialog.returnValue !== "add") return;
+  mockDocuments.push("เอกสารตัวอย่าง " + (mockDocuments.length + 1));
+  renderDocumentCount();
+  byId("document-status").textContent = "เพิ่มรายการเอกสารจำลองแล้ว";
+});
+byId("document-count").addEventListener("click", () => {
+  openDocumentDialog("รายการเอกสาร", mockDocuments.length ? "เอกสารที่แนบในระบบจำลอง" : "ยังไม่มีเอกสาร", { files: true });
+});
+byId("document-refresh").addEventListener("click", () => {
+  renderDocumentCount();
+  byId("document-status").textContent = "อัปเดตรายการเอกสารแล้ว";
+});
+const searchForm = byId("application-search-form");
+const statusOptions = [...searchForm.querySelectorAll('[name="search-status"]')];
+const allStatuses = byId("search-all-statuses");
+const applicationDetails = byId("application-details");
+const applications = new Map();
+
+function resetApplicationResults() {
+  byId("application-search-results").hidden = true;
+  byId("application-search-rows").replaceChildren();
+  byId("application-search-counts").replaceChildren();
+  setStatus("application-search-status");
+}
+
+function saveApplicationForSearch() {
+  const id = byId("app-id").value;
+  const insured = byId("1-prefix").value + " " +
+    [byId("1-first").value, byId("1-last").value].join(" ").trim();
+  const payerName = [byId("payer-first").value, byId("payer-last").value].join(" ").trim();
+  const payerPrefix = byId("payer-prefix").selectedIndex > 0 ? byId("payer-prefix").value + " " : "";
+  const entry = {
+    id,
+    reference: byId("app-critical-reference").textContent,
+    month: byId("application-month").value,
+    year: byId("application-year").value,
+    insured: insured.trim(),
+    payer: payerName ? payerPrefix + payerName : insured.trim(),
+    agent: byId("agent").value,
+    branch: byId("document-branch").value,
+    status: 0
+  };
+  applications.set(id, entry);
+
+  searchForm.reset();
+  allStatuses.indeterminate = false;
+  byId("search-month").value = entry.month;
+  byId("search-year").value = entry.year;
+  resetApplicationResults();
+  location.hash = "applications";
+}
+
+function filterApplications(entries, criteria) {
+  const normalize = text => text.toLowerCase().trim().replace(/\s+/g, " ");
+  const name = normalize(criteria.name);
+  const query = normalize(criteria.query);
+  return entries.filter(entry =>
+    entry.month === criteria.month && entry.year === criteria.year &&
+    (!criteria.branch || criteria.branch === entry.branch) &&
+    criteria.statuses.has(entry.status) &&
+    normalize(entry.insured).includes(name) &&
+    (normalize(entry.id).includes(query) || normalize(entry.insured).includes(query)));
+}
+
+const resultLabels = ["Application ID","Application อ้างอิง","งวดความคุ้มครอง","ชื่อ - นามสกุล ผู้เอาประกัน","ชื่อ - นามสกุล ผู้ชำระเบี้ย","ผู้แทน","สาขา","สถานะ Application"];
+function applicationValues(entry) {
+  return [entry.id, entry.reference, "01/" + entry.month.padStart(2, "0") + "/" + entry.year,
+    entry.insured, entry.payer, entry.agent, entry.branch, statusOptions[entry.status].parentElement.textContent.trim()];
+}
+
+function showApplicationDetails(values) {
+  const details = byId("application-details-body");
+  details.replaceChildren();
+  for (const [index, label] of resultLabels.entries()) {
+    const term = document.createElement("dt");
+    const definition = document.createElement("dd");
+    term.textContent = label;
+    definition.textContent = values[index];
+    details.append(term, definition);
+  }
+  applicationDetails.showModal();
+}
+
+function renderApplicationResults(matches) {
+  resetApplicationResults();
+  if (!matches.length) {
+    setStatus("application-search-status", "ไม่พบรายการ Application ตามเงื่อนไขที่ค้นหา");
+    return;
+  }
+
+  const counts = byId("application-search-counts");
+  for (const count of [...statusOptions.map((_, index) =>
+    matches.filter(entry => entry.status === index).length), matches.length]) {
+    counts.insertCell().textContent = count;
+  }
+
+  const rows = byId("application-search-rows");
+  for (const entry of matches) {
+    const row = rows.insertRow();
+    const values = applicationValues(entry);
+    for (const value of values) row.insertCell().textContent = value;
+    const view = document.createElement("button");
+    view.type = "button";
+    view.className = "view-application";
+    view.textContent = "ดูข้อมูล";
+    view.addEventListener("click", () => showApplicationDetails(values));
+    row.insertCell().append(view);
+    const edit = document.createElement("a");
+    edit.href = "#application";
+    edit.className = "edit-application";
+    edit.textContent = "แก้ไข";
+    row.insertCell().append(edit);
+  }
+  byId("application-search-results").hidden = false;
+}
+
+allStatuses.addEventListener("change", () => {
+  for (const option of statusOptions) option.checked = allStatuses.checked;
+});
+for (const option of statusOptions) {
+  option.addEventListener("change", () => {
+    const selected = statusOptions.filter(item => item.checked).length;
+    allStatuses.checked = selected === statusOptions.length;
+    allStatuses.indeterminate = selected > 0 && !allStatuses.checked;
+  });
+}
+
+searchForm.addEventListener("submit", event => {
+  event.preventDefault();
+  const criteria = {
+    month: byId("search-month").value,
+    year: byId("search-year").value,
+    branch: byId("search-branch").value,
+    name: byId("search-name").value,
+    query: byId("search-query").value,
+    statuses: new Set(statusOptions.filter(option => option.checked).map(option => Number(option.value)))
+  };
+  renderApplicationResults(filterApplications([...applications.values()], criteria));
+});
+
+byId("document-submit").addEventListener("click", saveApplicationForSearch);
+
+window.addEventListener("hashchange", () => {
+  if (applicationDetails.open) applicationDetails.close();
+  if (beneficiaryDialog.open) beneficiaryDialog.close();
+  if (documentDialog.open) {
+    documentDialog.returnValue = "";
+    documentDialog.close();
+  }
+  showScreen();
+  if (location.hash === "#applications") byId("application-search-title").focus();
+});
+showScreen();
+</script>
+</body>
+</html>
