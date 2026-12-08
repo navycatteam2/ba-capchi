@@ -200,7 +200,7 @@ input[type=checkbox],input[type=radio]{accent-color:var(--link)}
 <section data-screen="application">
   <div class="panel"><div class="form-content">
     <h1 class="section-title">ข้อมูล Application</h1>
-    <div class="row"><div class="field "><label for="reference">เลขที่อ้างอิงการชำระ :</label><input id="reference" value="PAY-DEMO-0001" class="" disabled></div><span class="span-two">ApplicationID ประกันโรคร้ายแรง : <span id="app-critical-reference">CRI-DEMO-0001</span></span></div>
+    <div class="row"><div class="field "><label for="reference">เลขที่อ้างอิงการชำระ :</label><input id="reference" value="PAY-DEMO-0001" class="" disabled></div></div>
     <div class="row"><div class="field "><label for="app-id">ApplicationID :</label><input id="app-id" value="APP-DEMO-0001" class="" disabled></div></div>
     <div class="row"><div class="field "><label for="insurer">บริษัทประกัน :</label><select id="insurer" disabled><option>บริษัท ประกันตัวอย่าง จำกัด</option></select></div><div class="field"><span class="label">งวดความคุ้มครอง :</span><div class="input-group"><select id="application-month" aria-label="เดือน" disabled><option value="12">ธ.ค.</option></select><select id="application-year" aria-label="ปี" disabled><option>2569</option></select></div></div></div>
     <div class="row"><div class="field "><label for="1-dob">วันเกิด :</label><input id="1-dob" value="08/04/2540" class="date" disabled></div><div class="field"><span class="label">อายุเมื่อสมัคร :</span><span><span class="age">29 ปี</span></span></div></div>
@@ -864,7 +864,7 @@ function saveApplicationForSearch() {
   const payerPrefix = byId("payer-prefix").selectedIndex > 0 ? byId("payer-prefix").value + " " : "";
   const entry = {
     id,
-    reference: byId("app-critical-reference").textContent,
+    reference: "CRI-DEMO-0001",
     month: byId("application-month").value,
     year: byId("application-year").value,
     insured: insured.trim(),
