@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>ข้อมูล Application | ระบบงานประกันตัวอย่าง</title>
+<title>เปิดใบแจ้งชำระ New App | Premium Order</title>
 <style>
 :root {
   --font-family: Tahoma, 'Leelawadee UI', Arial, sans-serif;
@@ -218,9 +218,406 @@ body.application-search-page footer{margin-top:8px}
 
 button,input,select,textarea,option,optgroup,dialog{font-family:var(--font-family)}
 input[type=checkbox],input[type=radio]{accent-color:var(--link)}
+/* Premium order */
+body.premium-page{margin:0;background:#fff}
+body.premium-page>header,body.premium-page>main,body.premium-page>footer{display:none}
+#premium{--teal:#057194;--sky:#1bafe0;--field-blue:#00b9ff;--ice:#eff9fd;--ink:#143754;--line:#dbeaf3;--muted:#506b82;color:var(--ink);font:15px/1.55 "Leelawadee UI",Tahoma,sans-serif}
+#premium :is(input,select,button,textarea){font:inherit;color:inherit}
+#premium :is(button,select,summary){cursor:pointer}
+#premium :disabled{cursor:default}
+#premium :focus-visible{outline:3px solid #41adcb;outline-offset:2px}
+#premium{--rail:clamp(240px,16vw,298px);--bar-height:62px;--control-height:clamp(48px,3.55vw,68px);--gap:clamp(14px,1.1vw,20px)}
+#premium-sidebar{position:fixed;inset:0 auto 0 0;width:var(--rail);overflow-y:auto;background:#fff;border-right:1px solid var(--line);z-index:3}
+#premium-sidebar:not([hidden])~:is(.premium-bar,.premium-main){margin-left:var(--rail)}
+.premium-bar,.premium-section-head,.premium-brand,.premium-total,#premium-selected,.cancer-heading,.cancer-actions{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.premium-brand{min-height:var(--bar-height);padding:0 18px;justify-content:flex-start;font:700 19px Tahoma,sans-serif;color:#064967;border-bottom:1px solid var(--line)}
+.premium-mark{display:grid;place-items:center;width:34px;height:34px;border-radius:10px 10px 10px 3px;background:var(--teal);color:#fff;font:bold 23px Arial}
+:is(.premium-menu,.premium-bar,.premium-image,.premium-summary>button) svg,#premium-payer-title svg,#premium-summary-title svg{flex:none;width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.premium-menu{padding:15px 9px}
+#premium .premium-menu :is(button,a,summary){display:flex;align-items:center;gap:14px;padding:9px 11px;width:100%;min-height:42px;border:0;background:none;color:inherit;white-space:normal;text-decoration:none;text-align:left;font-size:clamp(14px,.86vw,16px);line-height:1.45;border-radius:7px;list-style:none}
+.premium-menu summary::-webkit-details-marker{display:none}
+.premium-menu svg{color:#597084}
+#premium .premium-menu :is(a,summary,button:enabled):hover{background:#f1f6f9}
+#premium .premium-menu [aria-current]{background:#e5f5fb;color:var(--teal);font-weight:600;box-shadow:inset 3px 0 var(--teal)}
+.premium-menu [aria-current] svg{color:var(--teal)}
+#premium .premium-menu button:disabled{color:#758493}
+.premium-menu :is(summary,.premium-menu-group)::after{content:"";flex:none;width:7px;height:7px;border:solid currentColor;border-width:0 2px 2px 0;transform:rotate(45deg);margin:0 4px 4px auto}
+.premium-menu details[open] summary::after{transform:rotate(225deg);margin-bottom:0}
+#premium .premium-menu details :is(button,a){padding-left:46px;color:var(--teal);min-height:35px;font-size:14px}
+.premium-bar{min-height:var(--bar-height);padding:0 var(--gap);background:#f6f7f8;border-bottom:1px solid #d7dfe5;box-shadow:0 2px 5px #173e5d18;justify-content:flex-start}
+#premium-toggle{padding:8px;background:transparent;border:0}
+#premium-toggle svg{display:block}
+.premium-user,#premium-progress,#premium-hint,.premium-image small{font-size:14px;color:var(--muted)}
+.premium-user{margin-left:auto}
+#premium h1,#premium h2,#premium h3{margin:0;line-height:1.45}
+#premium h1{font-size:20px;font-weight:500}
+#premium h2{font-size:clamp(19px,1.32vw,25px)}
+#premium h3{font-size:18px}
+.premium-main{margin:0;padding:10px var(--gap) 44px}
+.premium-types{display:grid;grid-template-columns:repeat(3,1fr);gap:5px;border-radius:12px;padding:6px;border:1px solid #d2eaf6;background:#f2f9fc;margin-bottom:clamp(20px,1.6vw,30px)}
+#premium .premium-types>*{display:grid;place-items:center;border:0;background:none;color:#708494;text-align:center;min-height:clamp(40px,2.7vw,50px);padding:4px;font-weight:600;white-space:normal}
+#premium .premium-types [aria-current]{background:var(--teal);border-radius:8px;color:white;box-shadow:0 2px 6px #005c7e29}
+#premium-form{display:grid;grid-template-columns:minmax(0,1.41fr) minmax(0,1fr);gap:var(--gap);align-items:start}
+.premium-inputs{min-width:0}
+.premium-box{background:white;border:1px solid var(--line);border-radius:16px;padding:clamp(16px,1.35vw,25px);box-shadow:0 5px 20px #173e5d0c}
+.premium-section-head{margin-bottom:var(--gap)}
+#premium-payer-title,#premium-summary-title{display:flex;align-items:center;gap:13px}
+#premium-payer-title svg,#premium-summary-title svg{width:clamp(42px,3vw,54px);height:clamp(42px,3vw,54px);padding:11px;border-radius:13px;background:#e8f7fd;color:var(--teal)}
+#premium .premium-link{padding:3px 0;border:0;background:none;font-weight:600;font-size:14px;color:var(--teal)}
+#premium .premium-link:hover{text-decoration:underline}
+.premium-fields{display:grid;grid-template-columns:minmax(0,40fr) minmax(0,57fr);gap:var(--gap);align-items:center;font-size:clamp(15px,.96vw,18px)}
+.premium-fields>*,.premium-name>*,.cancer-fields>*{min-width:0}
+.premium-fields label,.cancer-fields label{font-weight:600}
+.premium-name{display:grid;grid-template-columns:1fr 1fr;gap:var(--gap)}
+.premium-control{position:relative}
+.premium-caption{position:absolute;top:0;left:12px;transform:translateY(-50%);padding:0 5px;background:white;font-size:13px;color:var(--muted)}
+
+#premium em{color:#db263c;font-style:normal}
+#premium fieldset{min-width:0;margin:0;padding:0;border:0}
+#premium legend{padding:0}
+#premium :is(input:not([type=radio],[type=file]),select,textarea){display:block;width:100%;height:46px;padding:9px 12px;background:#fff;border:1px solid var(--field-blue);border-radius:8px;box-shadow:none}
+#premium #cancer-details{height:124px;min-height:96px;resize:vertical}
+#premium :is(input,select,textarea):focus{border-color:var(--teal)}
+#premium :is(input,textarea)::placeholder{color:#65788a;opacity:1}
+#premium :is(input,select):disabled{background:#f2f2f2;color:#727272;opacity:1}
+#premium input[readonly]{background:white;color:#2e343a}
+#premium input[aria-invalid=true]{border-color:#b8293c}
+.premium-error{color:#ae233b;display:block;margin-top:4px;font-size:13px}
+.premium-document>div{display:flex;border:1px solid #a8d5ed;border-radius:9px;background:#fff;height:var(--control-height);overflow:hidden}
+.premium-document label{position:relative;display:grid;place-items:center;flex:1;margin:0;cursor:pointer;color:var(--muted);border-radius:0}
+.premium-document label+label{border-left:1px solid #a8d5ed}
+.premium-document label:has(:checked){background:#e6f6fc;color:var(--teal)}
+.premium-document input{position:absolute;opacity:0}
+.premium-document label:focus-within{outline:2px solid var(--teal);outline-offset:-2px}
+#premium .premium-fields :is(input:not([type=radio]),select){height:var(--control-height)}
+.premium-image{display:grid;grid-template-columns:auto 1fr auto;gap:12px;align-items:center;margin-bottom:calc(var(--gap) + 9px);padding:clamp(12px,1vw,20px);background:var(--ice);border:1px solid #cfebf9;border-radius:10px}
+.premium-image>svg{color:var(--teal);width:25px;height:25px}
+.premium-image strong,.premium-image small{display:block}
+.premium-image strong{font-size:clamp(15px,1vw,18px)}
+.premium-upload{display:flex;align-items:center;justify-content:center;gap:8px;position:relative;background:var(--teal);color:white;padding:10px 16px;border-radius:9px;font-weight:600;cursor:pointer;box-shadow:0 2px 4px #10324836}
+.premium-upload:focus-within{outline:3px solid var(--sky);outline-offset:2px}
+#premium-file{position:absolute;inset:0;opacity:0;width:100%;height:100%;cursor:pointer}
+#premium-picture{grid-column:1/3;max-width:100%;max-height:190px;border-radius:6px}
+.premium-products{margin-top:32px}
+.premium-products .premium-section-head{margin-bottom:12px;flex-wrap:wrap}
+#premium #premium-plans{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+#premium-plans button{display:flex;position:relative;flex-direction:column;align-items:center;justify-content:center;gap:12px;min-height:126px;padding:16px 9px;border-radius:12px;border:1px solid var(--line);background:white;font-weight:600;text-align:center;white-space:normal;line-height:1.45}
+#premium-plans svg,#cancer-symbol svg{width:34px;height:34px;display:block}
+#premium-plans svg{color:var(--teal)}
+#premium-plans button:disabled{background:#f5f6f7;border-color:#dfe9ef;color:#778491}
+#premium-plans button:disabled svg{color:#93a4b0}
+#premium-plans button:enabled:hover,#premium-plans button[aria-pressed=true]{background:var(--ice);border-color:var(--teal);color:var(--teal);box-shadow:inset 0 0 0 1px var(--teal)}
+#premium-plans button[aria-pressed=true]::after{content:"✓";position:absolute;right:10px;top:6px}
+.premium-summary{position:sticky;top:16px;min-width:0}
+.premium-summary .premium-box{background:#f4f9fc;border-color:#f4f9fc;box-shadow:none;padding:var(--gap)}
+.premium-selection{margin-top:var(--gap)}
+#premium-empty{padding:clamp(18px,1.6vw,30px) 8px;background:white;color:var(--muted);text-align:center;border:1px dashed #bdddef;border-radius:10px}
+#premium-selected{padding:14px;background:white;border:1px solid var(--line);border-radius:10px}
+#premium-plan-info{display:block;margin-top:3px;color:var(--muted)}
+.premium-summary dl{display:grid;grid-template-columns:1fr 1fr;margin:var(--gap) 0;padding:14px 0;background:white;border:1px solid var(--line);border-radius:10px}
+.premium-summary dl div{padding:0 var(--gap)}
+.premium-summary dl div+div{border-left:1px solid var(--line)}
+.premium-summary dt{color:var(--muted);font-size:14px}
+.premium-summary dd{margin:4px 0 0;font-weight:600;font-size:17px}
+.premium-total{padding:14px var(--gap);background:var(--teal);color:white;border-radius:10px;font-size:clamp(15px,1vw,19px);font-weight:600;flex-wrap:wrap}
+.premium-total strong{white-space:nowrap}
+#premium-amount{font-size:clamp(24px,2vw,38px);font-variant-numeric:tabular-nums}
+#premium-hint{margin:12px 0;text-align:center}
+#premium .premium-summary>button,#premium .cancer-actions button{display:block;border-radius:9px;min-height:48px;font-weight:600;border:1px solid var(--field-blue);background:#fff;color:var(--teal)}
+#premium .premium-summary>button{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;min-height:var(--control-height);margin-top:10px;font-size:17px}
+#premium-cancel span{font-size:23px}
+#premium .premium-summary #premium-proceed{margin-top:var(--gap)}
+#premium #premium-proceed{color:white;background:var(--teal);border-color:var(--teal)}
+#premium #cancer-confirm{color:white;background:var(--sky);border-color:var(--sky);box-shadow:0 2px 5px #123a5440}
+#premium #premium-proceed:disabled{background:#ccc;border-color:#ccc;color:#555}
+#premium #cancer-confirm:disabled{background:#c7e8f6;color:#466879;border-color:#c7e8f6;box-shadow:none}
+#premium .premium-summary>button:enabled:hover,#premium .cancer-actions button:enabled:hover{filter:brightness(.95)}
+#cancer-dialog{width:min(960px,94vw);max-width:none;max-height:92vh;padding:0;border:none;border-radius:16px;color:#303030;background:white;box-shadow:0 24px 90px #031a3552;overflow:auto}
+#cancer-dialog::backdrop{background:#10273c85}
+#birth-picker{--calendar-blue:#4052b5;width:min(380px,94vw);max-width:none;max-height:94dvh;padding:0;border:0;border-radius:10px;background:#fff;color:#20263a;box-shadow:0 18px 65px #10163152;overflow:auto}
+#birth-picker::backdrop{background:rgba(15,21,35,.46)}
+#birth-picker button{display:block;border:0;background:none;border-radius:6px;padding:0;line-height:1.4}
+#birth-picker button:enabled:hover{background:#eef1ff}
+#birth-picker button:disabled{color:#b1b7c6}
+#birth-picker .birth-head{background:var(--calendar-blue);padding:15px 24px 17px}
+#birth-picker .birth-head button{color:#c4ccff;text-align:left;padding:1px 4px}
+#birth-picker .birth-head button[aria-pressed=true]{color:white}
+#birth-picker .birth-head button:enabled:hover{background:#ffffff19}
+#birth-picker .birth-head button:focus-visible{outline-color:white}
+#birth-picker #birth-year{font-size:19px}
+#birth-picker #birth-date{font-size:clamp(26px,7.8vw,34px);font-weight:600}
+.birth-month-bar,.birth-actions{display:flex;align-items:center;justify-content:space-between;padding:10px 12px}
+#birth-picker .birth-month-bar button{width:40px;height:40px;font:26px/1 Arial,sans-serif;color:#536274}
+#birth-picker .birth-month-bar button:disabled{color:#c0c6d1}
+#birth-month{font-weight:600;font-size:17px}
+#birth-calendar{padding:0 8px}
+.birth-week,#birth-days{display:grid;grid-template-columns:repeat(7,1fr);text-align:center;justify-items:center}
+.birth-week{font-size:14px;color:#67758a;padding:4px 0 8px}
+#birth-days{grid-template-rows:repeat(6,clamp(36px,10vw,43px));align-items:center}
+#birth-picker #birth-days button{width:min(40px,100%);aspect-ratio:1;border-radius:50%;font-size:16px}
+#birth-picker #birth-days button[aria-current=date]{border:1px solid var(--calendar-blue)}
+#birth-picker #birth-days button[aria-pressed=true]{color:white;background:var(--calendar-blue);font-weight:600}
+#birth-years{height:clamp(240px,58vh,352px);overflow-y:auto;overscroll-behavior:contain;padding-block:8px}
+#birth-picker #birth-years button{width:100%;height:48px;font-size:19px}
+#birth-picker #birth-years button[aria-pressed=true]{font-size:26px;font-weight:600;color:var(--calendar-blue)}
+#birth-picker #birth-years button:focus-visible{outline-offset:-4px}
+.birth-actions{justify-content:flex-end;gap:8px;padding:10px 14px 12px}
+#birth-picker .birth-actions button{font:600 15px Arial,sans-serif;color:var(--calendar-blue);min-height:40px;padding:0 16px}
+#premium :is(#cancer-period,#cancer-dob){cursor:pointer}
+.cancer-heading{justify-content:flex-start;background:var(--sky);color:white;padding:18px 26px}
+#premium #cancer-close{margin-left:auto;font-size:26px;padding:0 7px;border:0;background:none;color:white}
+.cancer-content{padding:22px 28px}
+.cancer-fields{display:grid;grid-template-columns:155px minmax(0,1fr) 124px minmax(0,1fr);align-items:center;gap:16px 14px;margin-top:18px}
+.cancer-line{grid-column:1}
+.cancer-gender{grid-column:1/-1;display:grid;grid-template-columns:subgrid;align-items:center;row-gap:6px;padding:10px 0;background:#fff}
+.cancer-gender-options{grid-column:2/-1;display:flex;gap:12px}
+.cancer-gender-options label{display:flex;align-items:center;justify-content:center;gap:10px;flex:0 1 160px;min-height:46px;margin:0;border:1px solid #b4c9d5;border-radius:8px;background:#fff;cursor:pointer}
+.cancer-gender-options label:has(:checked){border-color:var(--teal);box-shadow:inset 0 0 0 1px var(--teal)}
+.cancer-gender-options input{width:18px;height:18px;margin:0;accent-color:var(--teal)}
+.cancer-gender-options span{font:700 23px/1 "Segoe UI Symbol",sans-serif;color:#007da8}
+.cancer-gender-options label:last-child span{color:#c74468}
+#cancer-details,#cancer-company{grid-column:2/-1}
+#cancer-company{color:var(--teal)}
+.cancer-actions{padding:16px 28px 22px;justify-content:center;border-top:1px solid var(--line)}
+.cancer-actions button{width:32%}
+@media(max-width:1440px){
+  #premium-form{grid-template-columns:minmax(0,1.65fr) minmax(310px,1fr)}
+  .premium-fields{font-size:14px;grid-template-columns:minmax(0,39fr) minmax(0,61fr)}
+  .premium-image{gap:9px}
+  .premium-image small{font-size:13px}
+  .premium-upload{padding:9px 11px;font-size:14px}
+  #premium #premium-plans{grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+@media(max-width:1100px){
+  #premium-sidebar{top:var(--bar-height);box-shadow:6px 5px 18px #13345424}
+  #premium-sidebar:not([hidden])~:is(.premium-bar,.premium-main){margin-left:0}
+  .premium-bar{position:sticky;top:0;z-index:4}
+  .premium-summary{top:calc(var(--bar-height) + 12px)}
+}
+@media(max-width:900px){
+  #premium-form{grid-template-columns:1fr}
+  .premium-summary{position:static}
+  .cancer-fields{grid-template-columns:150px minmax(0,1fr)}
+}
+@media(max-width:620px){
+  .premium-user{display:none}
+  #premium h1{font-size:18px}
+  #premium .premium-types>*{font-size:13px}
+  .premium-fields,.cancer-fields{grid-template-columns:minmax(0,1fr)}
+  .premium-fields{gap:8px;font-size:15px}
+  .premium-fields>label,.premium-document+.premium-control{margin-top:10px}
+  .premium-image{grid-template-columns:auto 1fr}
+  .premium-upload,#premium-clear-image{grid-column:1/-1}
+  #cancer-details,#cancer-company{grid-column:auto}
+  #premium #premium-plans{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+  #premium h2{font-size:18px}
+  .premium-box,.cancer-heading,.cancer-content,.cancer-actions{padding:16px}
+  .cancer-fields{gap:6px}
+  .cancer-fields label,.cancer-line{margin-top:6px}
+  .cancer-gender-options{grid-column:1/-1}
+  .cancer-gender-options label{margin:0;gap:6px}
+  .cancer-actions button{width:50%}
+  .premium-section-head{flex-wrap:wrap}
+}
+#sss-order{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap;background:#f1f7fb;padding:7px 10px;margin:6px 0;overflow-wrap:anywhere}
+#sss-details{white-space:pre-wrap}
 </style>
 </head>
-<body>
+<body class="premium-page">
+<section id="premium" aria-labelledby="premium-title">
+  <aside id="premium-sidebar" aria-label="เมนู Premium Order">
+    <strong class="premium-brand"><span class="premium-mark" aria-hidden="true">P</span>Premium Order</strong>
+    <nav class="premium-menu" aria-label="รายการงาน">
+      <a href="#premium" aria-current="page"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 4h16v13H9l-5 4Z M8 10h8m-4-4v8"/></svg><span>เปิดใบแจ้งชำระ New App</span></a>
+      <button type="button" disabled><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8 M2 20v-2q0-5 7-5t7 5v2 M16 4a4 4 0 0 1 0 7m2 3q4 1 4 6"/></svg><span>เปิดใบแจ้งชำระ PA ชุมชน</span></button>
+      <button type="button" disabled><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 4h18v16H3Z M7 15h5m3-6h3m-3 4h3 M9 11a1.5 1.5 0 1 0 0-3 1.5 1.5 0 0 0 0 3"/></svg><span>เปิดใบแจ้งชำระ Non-App</span></button>
+      <details>
+        <summary><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M2 11 12 3l10 8 M5 9v12h14V9 M10 21v-8h4v8"/></svg><span>ประกันรายบุคคล</span></summary>
+        <button type="button" data-scroll-to="premium-payer-title">ข้อมูลผู้ชำระเบี้ย</button>
+        <button type="button" data-scroll-to="premium-plans-title">เลือกแผนประกันภัย</button>
+      </details>
+      <button type="button" disabled class="premium-menu-group"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M2 11 12 3l10 8 M5 9v12h14V9 M10 21v-8h4v8"/></svg><span>ประกัน PA นักเรียน</span></button>
+      <button type="button" disabled class="premium-menu-group"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M2 11 12 3l10 8 M5 9v12h14V9 M10 21v-8h4v8"/></svg><span>ประกัน PA ชุมชน</span></button>
+      <button type="button" disabled class="premium-menu-group"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M2 11 12 3l10 8 M5 9v12h14V9 M10 21v-8h4v8"/></svg><span>ประกัน Non-App</span></button>
+      <details>
+        <summary><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 5v5h5 M4 10a8 8 0 1 1 0 5 M12 7v5l3 2"/></svg><span>ค้นหาประวัติ</span></summary>
+        <a href="#applications">ค้นหารายการ Application</a>
+      </details>
+      <button type="button" disabled class="premium-menu-group"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 3h16v18l-4-2-4 2-4-2-4 2Z M8 8h8m-8 5h8"/></svg><span>จัดการสถานะบิล</span></button>
+      <button type="button" disabled><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M11 18a7 7 0 1 0 0-14 7 7 0 0 0 0 14 M16 16l5 5"/></svg><span>ค้นหา BL</span></button>
+      <button type="button" disabled><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 11 6 5h12l3 6v7H3Z M3 11h18 M6 14h2m8 0h2 M5 18v2m14-2v2"/></svg><span>ตรวจสอบรุ่นรถยนต์</span></button>
+      <button type="button" disabled><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M2 5h20v14H2Z M2 10h20 M6 15h4"/></svg><span>ยินยอมให้หักบัตรเครดิต</span></button>
+      <button type="button" disabled><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 4h18v13H8l-5 4Z M7 9h10m-10 4h7"/></svg><span>ติดตามยินยอมให้หักบัตรเครดิต</span></button>
+      <button type="button" disabled><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M2 9l10-6 10 6H2Z M5 12v6m7-6v6m7-6v6 M2 21h20"/></svg><span>ยินยอมให้หักบัญชี</span></button>
+      <button type="button" disabled><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 22a10 10 0 1 0 0-20 10 10 0 0 0 0 20 M15 8h-4a2 2 0 0 0 0 4h2a2 2 0 0 1 0 4H9 M12 6v2m0 8v2"/></svg><span>Payment Approve (UAT)</span></button>
+    </nav>
+  </aside>
+  <div class="premium-bar">
+    <button type="button" id="premium-toggle" aria-label="เปิดหรือปิดเมนู" aria-expanded="true" aria-controls="premium-sidebar"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button>
+    <h1 id="premium-title">เปิดใบแจ้งชำระ New App</h1>
+    <span class="premium-user">เจ้าหน้าที่ตัวอย่าง · DEMO-001</span>
+  </div>
+  <main class="premium-main">
+    <div class="premium-types" role="group" aria-label="ประเภทผู้ชำระเบี้ย">
+      <span aria-current="true">บุคคลธรรมดา</span>
+      <button type="button" disabled>นิติบุคคล</button>
+      <button type="button" disabled>PA นักเรียน</button>
+    </div>
+    <form id="premium-form" autocomplete="off" novalidate>
+      <div class="premium-inputs">
+        <section aria-labelledby="premium-payer-title">
+          <div class="premium-section-head">
+            <h2 id="premium-payer-title"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8 M4 21v-2q0-5 8-5t8 5v2Z"/></svg>กรอกข้อมูลผู้ชำระเบี้ย</h2>
+            <button class="premium-link" type="button" id="premium-example">ใช้ข้อมูลตัวอย่าง</button>
+          </div>
+          <div class="premium-box">
+            <div class="premium-image">
+              <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M2 5h20v14H2Z M2 10h20 M6 15h4"/></svg>
+              <div><strong>อัปโหลดบัตรประชาชน</strong><small>แนบภาพบัตรเพื่อดูประกอบการกรอกข้อมูลผู้ชำระเบี้ย</small></div>
+              <label class="premium-upload">
+                <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 16V3m-5 5 5-5 5 5M4 15v5h16v-5"/></svg>เลือกไฟล์บัตรประชาชน
+                <input type="file" id="premium-file" accept="image/jpeg,image/png,image/webp">
+              </label>
+              <img id="premium-picture" alt="ภาพบัตรที่เลือก" hidden>
+              <button id="premium-clear-image" type="button" class="premium-link" hidden>ลบภาพ</button>
+            </div>
+            <div class="premium-fields">
+              <fieldset class="premium-document">
+                <legend class="screen-reader">ประเภทเอกสาร</legend>
+                <div>
+                  <label><input type="radio" name="document" value="card" checked>บัตรประชาชน</label>
+                  <label><input type="radio" name="document" value="passport">บัตรพาสปอร์ต</label>
+                </div>
+              </fieldset>
+              <div class="premium-control">
+                <label class="premium-caption" for="premium-number"><span id="premium-number-label">เลขบัตรประชาชน</span> <em>*</em></label>
+                <input id="premium-number" required maxlength="13" inputmode="numeric" pattern="[0-9]{13}" placeholder="เลขบัตรประชาชน 13 หลัก" aria-describedby="premium-number-error">
+                <small id="premium-number-error" class="premium-error" hidden></small>
+              </div>
+              <label for="premium-first">ชื่อผู้ชำระเบี้ย <em>*</em></label>
+              <div class="premium-name">
+                <select id="premium-prefix" aria-label="คำนำหน้า" required><option value="">โปรดระบุ</option><option>คุณ</option><option>นาย</option><option>นาง</option><option>นางสาว</option></select>
+                <input id="premium-first" required pattern=".*\S.*" placeholder="ชื่อผู้ชำระเบี้ย">
+              </div>
+              <label for="premium-last">นามสกุลผู้ชำระเบี้ย <em>*</em></label>
+              <input id="premium-last" required pattern=".*\S.*" placeholder="นามสกุลผู้ชำระเบี้ย">
+              <label for="premium-mobile">เบอร์โทรศัพท์มือถือผู้ชำระเบี้ย <em>*</em></label>
+              <div class="premium-control">
+                <input id="premium-mobile" required type="tel" inputmode="numeric" pattern="[0-9]{10}" maxlength="10" placeholder="เบอร์มือถือ 10 หลัก" aria-describedby="premium-mobile-error">
+                <small id="premium-mobile-error" class="premium-error" hidden>กรอกเบอร์มือถือเป็นตัวเลข 10 หลัก</small>
+              </div>
+              <label for="premium-org">ประเภทหน่วยงานผู้ชำระเบี้ย <em>*</em></label>
+              <select id="premium-org" required>
+                <option value="">โปรดระบุ</option><option>บุคคลทั่วไป</option>
+                <option>ข้าราชการ / หน่วยงานรัฐ</option><option>รัฐวิสาหกิจ</option>
+                <option>บริษัทเอกชน</option><option>ประกอบอาชีพอิสระ</option><option>อื่น ๆ</option>
+              </select>
+            </div>
+          </div>
+        </section>
+        <section class="premium-products" aria-labelledby="premium-plans-title">
+          <div class="premium-section-head">
+            <h2 id="premium-plans-title">เลือกแผนประกันภัย</h2>
+            <span id="premium-progress" role="status"></span>
+          </div>
+          <fieldset id="premium-plans" aria-labelledby="premium-plans-title" aria-describedby="premium-progress" disabled></fieldset>
+        </section>
+      </div>
+      <aside class="premium-summary" aria-labelledby="premium-summary-title">
+        <div class="premium-box">
+          <h2 id="premium-summary-title"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 3h16v18l-4-2-4 2-4-2-4 2Z M8 8h8m-8 5h8"/></svg>สรุปรายการ</h2>
+          <div class="premium-selection" aria-live="polite">
+            <div id="premium-empty">ยังไม่มีแผนประกันที่เลือก</div>
+            <div id="premium-selected" hidden>
+              <div><strong id="premium-product"></strong><small id="premium-plan-info"></small></div>
+              <button type="button" id="premium-remove" class="premium-link">นำออก</button>
+            </div>
+          </div>
+          <dl>
+            <div><dt>ส่วนลด (เงินสด)</dt><dd>0.00 บาท</dd></div>
+            <div><dt>จำนวน</dt><dd id="premium-count">0 รายการ</dd></div>
+          </dl>
+          <div class="premium-total"><span>จำนวนเงินรวมทั้งสิ้น</span><strong><output id="premium-amount">0.00</output> บาท</strong></div>
+        </div>
+        <button id="premium-proceed" type="submit" disabled><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M2 5h20v14H2Z M2 10h20 M6 15h4"/></svg>ยืนยันและไปยัง SSS</button>
+        <button id="premium-cancel" type="reset"><span aria-hidden="true">×</span> ยกเลิก</button>
+        <p id="premium-hint">กรอกข้อมูลที่มีเครื่องหมาย * ให้ครบเพื่อเลือกแผน</p>
+      </aside>
+    </form>
+  </main>
+  <dialog id="cancer-dialog" aria-labelledby="cancer-title">
+    <form id="cancer-form" autocomplete="off">
+      <div class="cancer-heading">
+        <span id="cancer-symbol" aria-hidden="true"></span>
+        <h2 id="cancer-title">ประกันมะเร็งและโรคร้ายแรง</h2>
+        <button type="button" id="cancer-close" aria-label="ปิดหน้าต่าง">×</button>
+      </div>
+      <div class="cancer-content">
+        <h3>ข้อมูลผู้เอาประกัน</h3>
+        <div class="cancer-fields">
+          <label for="cancer-period">งวดความคุ้มครอง</label>
+          <div>
+            <input id="cancer-period" value="01/01/2570" required inputmode="numeric" maxlength="10" placeholder="วว/ดด/ปปปป (พ.ศ.)" aria-describedby="period-error" aria-haspopup="dialog" aria-controls="birth-picker">
+            <small id="period-error" class="premium-error" hidden>กรอกงวดความคุ้มครองที่ถูกต้อง เช่น 01/01/2570</small>
+          </div>
+          <label class="cancer-line" for="cancer-dob">วันเกิด <em>*</em></label>
+          <div>
+            <input id="cancer-dob" required inputmode="numeric" maxlength="10" placeholder="วว/ดด/ปปปป (พ.ศ.)" aria-describedby="cancer-error" aria-haspopup="dialog" aria-controls="birth-picker">
+            <small id="cancer-error" class="premium-error" hidden>กรอกวันเกิดที่ถูกต้อง เช่น 08/04/2540</small>
+          </div>
+          <label for="cancer-age">อายุเมื่อสมัคร</label>
+          <input id="cancer-age" disabled>
+          <div class="cancer-gender" role="radiogroup" aria-labelledby="cancer-gender-label" aria-required="true">
+            <strong id="cancer-gender-label">เพศ <em>*</em></strong>
+            <div class="cancer-gender-options">
+              <label><input type="radio" name="cancer-gender" value="ชาย" required><span aria-hidden="true">♂</span>ชาย</label>
+              <label><input type="radio" name="cancer-gender" value="หญิง" required><span aria-hidden="true">♀</span>หญิง</label>
+            </div>
+          </div>
+          <label class="cancer-line" for="cancer-plan">แผนประกัน <em>*</em></label>
+          <select id="cancer-plan" required disabled>
+            <option value="">เลือกแผนประกัน</option>
+            <option>แผน 1 (ตัวอย่าง)</option>
+          </select>
+          <label class="cancer-line" for="cancer-frequency">ประเภทการจ่าย <em>*</em></label>
+          <select id="cancer-frequency" required disabled>
+            <option value="">เลือกประเภท</option>
+            <option>รายเดือน</option>
+          </select>
+          <label for="cancer-price">เบี้ยประกัน (บาท)</label>
+          <input id="cancer-price" value="0.00" disabled>
+          <span class="cancer-line">บริษัทประกัน</span><output id="cancer-company">–</output>
+          <label class="cancer-line" for="cancer-details">ข้อมูลผู้เอาประกัน <em>*</em></label>
+          <textarea id="cancer-details" rows="3" required placeholder="ระบุรายละเอียดผู้เอาประกัน"></textarea>
+        </div>
+      </div>
+      <div class="cancer-actions">
+        <button type="button" id="cancer-cancel">ยกเลิก</button>
+        <button type="submit" id="cancer-confirm" disabled>ยืนยัน</button>
+      </div>
+    </form>
+  </dialog>
+  <dialog id="birth-picker" aria-label="เลือกวันเกิด">
+    <div class="birth-head">
+      <button type="button" id="birth-year" aria-controls="birth-years" aria-pressed="false"></button>
+      <button type="button" id="birth-date" aria-controls="birth-calendar" aria-pressed="true"></button>
+    </div>
+    <div id="birth-calendar">
+      <div class="birth-month-bar">
+        <button type="button" id="birth-prev" aria-label="เดือนก่อนหน้า">‹</button>
+        <span id="birth-month" aria-live="polite"></span>
+        <button type="button" id="birth-next" aria-label="เดือนถัดไป">›</button>
+      </div>
+      <div class="birth-week" aria-hidden="true"><span>อา.</span><span>จ.</span><span>อ.</span><span>พ.</span><span>พฤ.</span><span>ศ.</span><span>ส.</span></div>
+      <div id="birth-days" role="group" aria-labelledby="birth-month"></div>
+    </div>
+    <div id="birth-years" role="group" aria-label="เลือกปี ค.ศ." hidden></div>
+    <div class="birth-actions">
+      <button type="button" id="birth-cancel">CANCEL</button>
+      <button type="button" id="birth-ok">OK</button>
+    </div>
+  </dialog>
+</section>
 <header>
   <strong>ระบบงานประกันตัวอย่าง</strong>
   <ul class="queue" aria-label="คิวงานตัวอย่าง">
@@ -242,6 +639,7 @@ input[type=checkbox],input[type=radio]{accent-color:var(--link)}
 <section data-screen="application">
   <div class="panel"><div class="form-content">
     <h1 class="section-title">ข้อมูล Application</h1>
+    <div id="sss-order" hidden><strong id="sss-product"></strong><span id="sss-details"></span></div>
     <div class="row"><div class="field "><label for="reference">เลขที่อ้างอิงการชำระ :</label><input id="reference" value="PAY-DEMO-0001" class="" disabled></div></div>
     <div class="row"><div class="field "><label for="app-id">ApplicationID :</label><input id="app-id" value="APP-DEMO-0001" class="" disabled></div></div>
     <div class="row"><div class="field "><label for="insurer">บริษัทประกัน :</label><select id="insurer" disabled><option>บริษัท ประกันตัวอย่าง จำกัด</option></select></div><div class="field"><span class="label">งวดความคุ้มครอง :</span><div class="input-group"><select id="application-month" aria-label="เดือน" disabled><option value="12">ธ.ค.</option></select><select id="application-year" aria-label="ปี" disabled><option>2569</option></select></div></div></div>
@@ -256,7 +654,7 @@ input[type=checkbox],input[type=radio]{accent-color:var(--link)}
     <div class="row"><div class="field span-two"><label for="agent">รหัสผู้แทน :</label><input id="agent" value="DEMO-001 ผู้แทนตัวอย่าง สาขาสำนักงานใหญ่"></div><div class="field "><label for="vehicle">หมายเลขรถ :</label><select id="vehicle" ><option>000 (ไม่ระบุ)</option><option>รถตัวอย่าง 001</option></select></div></div>
     <div class="row"><div class="field "><label for="branch">สาขา :</label><select id="branch" disabled><option>สำนักงานใหญ่</option></select></div><div class="field "><label for="team">ทีม :</label><select id="team" disabled><option>ทีมงานตัวอย่าง</option></select></div></div>
   </div></div>
-  <div class="actions"><a class="next" href="#insured">ถัดไป</a></div>
+  <div class="actions between"><a class="back" href="#premium">กลับไป Premium</a><a class="next" href="#insured">ถัดไป</a></div>
 </section>
 
 <section data-screen="insured" hidden>
@@ -322,6 +720,7 @@ input[type=checkbox],input[type=radio]{accent-color:var(--link)}
       <div class="row"><div class="field "><label for="payer-dob">วันเกิด :</label><input id="payer-dob" class="date" placeholder="วว/ดด/ปปปป"></div></div>
       <div class="occupation"><div class="row"><div class="field "><label for="payer-occupation">อาชีพ :</label><select id="payer-occupation"><option>•••โปรดระบุ•••</option><option>พนักงานสำนักงาน (ตัวอย่าง)</option><option>ค้าขาย (ตัวอย่าง)</option></select></div><div class="field "><label for="payer-occupation-level">ระดับอาชีพ :</label><select id="payer-occupation-level"><option>•••โปรดระบุ•••</option><option>ระดับ 1 (ตัวอย่าง)</option><option>ระดับ 2 (ตัวอย่าง)</option></select></div></div></div>
       <div class="row"><div class="field "><label for="payer-mobile">เบอร์โทรศัพท์มือถือ :</label><input id="payer-mobile" type="tel"></div><div class="field "><label for="payer-email">Email :</label><input id="payer-email" type="email"></div></div>
+      <div class="row" id="payer-org-row" hidden><div class="field span-two"><label for="payer-org">ประเภทหน่วยงาน :</label><input id="payer-org" readonly></div></div>
     </div>
     <div class="addresses">
       <nav class="tabs" id="payer-address-tabs" aria-label="ประเภทที่อยู่ผู้ชำระเบี้ย">
@@ -623,7 +1022,7 @@ input[type=checkbox],input[type=radio]{accent-color:var(--link)}
       <tfoot aria-hidden="true"><tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr></tfoot>
     </table>
   </div>
-  <a href="#application" class="new-application">+ บันทึก NewApp</a>
+  <a href="#premium" class="new-application">+ บันทึก NewApp</a>
 </section>
 
 <dialog id="application-details" class="document-dialog" aria-labelledby="application-details-title">
@@ -635,6 +1034,404 @@ input[type=checkbox],input[type=radio]{accent-color:var(--link)}
 <footer>© ระบบงานประกันตัวอย่าง | เว็บไซต์สาธิต</footer>
 <script>
 const byId = id => document.getElementById(id);
+const premiumForm = byId("premium-form");
+const premiumSidebar = byId("premium-sidebar");
+const menuToggle = byId("premium-toggle");
+const compactPremium = window.matchMedia("(max-width: 1100px)");
+function showPremiumMenu(open) {
+  premiumSidebar.hidden = !open;
+  menuToggle.setAttribute("aria-expanded", String(open));
+}
+showPremiumMenu(!compactPremium.matches);
+compactPremium.addEventListener("change", () => showPremiumMenu(!compactPremium.matches));
+menuToggle.addEventListener("click", () => showPremiumMenu(premiumSidebar.hidden));
+premiumSidebar.addEventListener("click", event => {
+  const item = event.target.closest("a, button[data-scroll-to]");
+  if (!item) return;
+  if (compactPremium.matches) showPremiumMenu(false);
+  if (item.dataset.scrollTo) byId(item.dataset.scrollTo).scrollIntoView({block:"center"});
+  else window.scrollTo(0, 0);
+});
+byId("premium").addEventListener("click", event => {
+  if (compactPremium.matches && !premiumSidebar.contains(event.target) && !menuToggle.contains(event.target)) {
+    showPremiumMenu(false);
+  }
+});
+document.addEventListener("keydown", event => {
+  if (event.key === "Escape" && compactPremium.matches && !premiumSidebar.hidden && !byId("premium").hidden) {
+    showPremiumMenu(false);
+    menuToggle.focus();
+  }
+});
+
+const premiumPlans = byId("premium-plans");
+const premiumNumber = byId("premium-number");
+const premiumFields = [...premiumForm.querySelectorAll("[required]")];
+const cancerDialog = byId("cancer-dialog");
+const cancerForm = byId("cancer-form");
+const cancerPeriod = byId("cancer-period");
+const cancerDOB = byId("cancer-dob");
+const cancerGender = cancerForm.elements.namedItem("cancer-gender");
+const cancerPlan = byId("cancer-plan");
+const cancerFrequency = byId("cancer-frequency");
+const cancerDetails = byId("cancer-details");
+const samplePrice = Number(byId("payment-premium").value);
+const cancerProduct = "ประกันมะเร็งและโรคร้ายแรง";
+let premiumSelection = null;
+
+const premiumProducts = [
+  ["ประกันสุขภาพ", "M12 21 3 12C-2 5 7 0 12 6c5-6 14-1 9 6Z M4 12h5l2-4 3 8 2-4h4"],
+  ["ประกันอุบัติเหตุ PA30", "M12 3a5 5 0 1 0 0 10 5 5 0 0 0 0-10 M4 21v-2q0-6 8-6t8 6v2 M8 14l7 7 M16 14l-6 7"],
+  ["ประกันรถยนต์", "M3 11 6 5h12l3 6v7H3Z M3 11h18 M6 14h2m8 0h2 M5 18v2m14-2v2"],
+  ["ประกันชีวิต", "M12 2 3 6v6q0 6 9 10 9-4 9-10V6Z M8 12l3 3 5-6"],
+  ["ประกันโรคร้ายแรง", "M8 3h8v5h5v8h-5v5H8v-5H3V8h5Z"],
+  ["ประกันบ้าน", "M2 11 12 3l10 8 M5 9v12h14V9 M10 21v-8h4v8"],
+  ["เบ็ดเตล็ด - TA", "M3 15 10 10V4a2 2 0 0 1 4 0v6l7 5v2l-7-2v4l2 2H8l2-2v-4l-7 2Z"],
+  ["เบ็ดเตล็ด - SmilePA", "M12 2 3 6v6q0 6 9 10 9-4 9-10V6Z M8 13q4 6 8 0 M9 9v1m6-1v1"],
+  ["เบ็ดเตล็ด - Golf", "M9 20V3l10 4-10 4 M6 16C-1 17 1 22 11 22s12-6 3-6 M17 13h.1"],
+  ["เบ็ดเตล็ด - Home", "M3 11 12 3l9 8 M6 9v11h12V9 M9 14l2 2 4-4"],
+  [cancerProduct, "M12 2 3 6v6q0 6 9 10 9-4 9-10V6Z M12 7v9 M8 11.5h8"]
+];
+
+for (const [name, path] of premiumProducts) {
+  const button = document.createElement("button");
+  button.type = "button";
+  button.value = name;
+  button.innerHTML = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="${path}"/></svg>`;
+  button.append(name);
+  if (name === cancerProduct) byId("cancer-symbol").append(button.firstChild.cloneNode(true));
+  button.addEventListener("click", () => {
+    if (!premiumReady()) return;
+    if (name === cancerProduct) openCancerDialog();
+    else {
+      premiumSelection = { product: name };
+      updatePremium();
+    }
+  });
+  premiumPlans.append(button);
+}
+
+function premiumReady() {
+  return premiumFields.every(field => field.validity.valid && field.value.trim());
+}
+
+function updatePremium() {
+  const ready = premiumReady();
+  premiumPlans.disabled = !ready;
+  if (!ready) premiumSelection = null;
+  const count = premiumFields.filter(field => field.validity.valid && field.value.trim()).length;
+  byId("premium-progress").textContent = ready ? "เลือกได้ 1 แผน" : "กรอกข้อมูลแล้ว " + count + " จาก " + premiumFields.length + " ช่อง";
+  for (const button of premiumPlans.querySelectorAll("button")) {
+    button.setAttribute("aria-pressed", String(button.value === premiumSelection?.product));
+  }
+  byId("premium-empty").hidden = Boolean(premiumSelection);
+  byId("premium-selected").hidden = !premiumSelection;
+  byId("premium-product").textContent = premiumSelection?.product ?? "";
+  byId("premium-plan-info").textContent = premiumSelection?.plan ? premiumSelection.plan + " · " + premiumSelection.frequency : "รายเดือน";
+  byId("premium-count").textContent = premiumSelection ? "1 รายการ" : "0 รายการ";
+  byId("premium-amount").value = (premiumSelection ? samplePrice : 0).toFixed(2);
+  byId("premium-proceed").disabled = !premiumSelection;
+  byId("premium-hint").textContent = !ready ? "กรอกข้อมูลที่มีเครื่องหมาย * ให้ครบเพื่อเลือกแผน"
+    : premiumSelection ? "เบี้ยตัวอย่างรายเดือน · ไม่มีการเรียกเก็บเงินจริง" : "เลือกแผนเพื่อดูยอดชำระตัวอย่าง";
+}
+
+function setPremiumDocument() {
+  const card = premiumForm.elements.namedItem("document").value === "card";
+  premiumNumber.value = "";
+  premiumNumber.inputMode = card ? "numeric" : "text";
+  premiumNumber.maxLength = card ? 13 : 20;
+  premiumNumber.pattern = card ? "[0-9]{13}" : ".*\\S.*";
+  premiumNumber.placeholder = card ? "เลขบัตรประชาชน 13 หลัก" : "เลขพาสปอร์ต";
+  byId("premium-number-label").textContent = card ? "เลขบัตรประชาชน" : "เลขพาสปอร์ต";
+  byId("premium-number-error").textContent = card ? "กรอกเลขบัตรประชาชนเป็นตัวเลข 13 หลัก" : "กรอกเลขพาสปอร์ต";
+  premiumNumber.removeAttribute("aria-invalid");
+  byId("premium-number-error").hidden = true;
+}
+
+for (const field of [premiumNumber, byId("premium-mobile")]) {
+  function validateFormat() {
+    const invalid = field.value !== "" && !field.validity.valid;
+    byId(field.id + "-error").hidden = !invalid;
+    field.setAttribute("aria-invalid", String(invalid));
+  }
+  field.addEventListener("blur", validateFormat);
+  field.addEventListener("input", () => {
+    if (field.getAttribute("aria-invalid") === "true") validateFormat();
+  });
+}
+premiumForm.addEventListener("input", event => {
+  if (event.target.name === "document") setPremiumDocument();
+  updatePremium();
+});
+byId("premium-example").addEventListener("click", () => {
+  premiumForm.querySelector('[value="card"]').checked = true;
+  setPremiumDocument();
+  premiumNumber.value = "0000000000000";
+  byId("premium-prefix").value = "คุณ";
+  byId("premium-first").value = "ผู้ชำระ";
+  byId("premium-last").value = "ตัวอย่าง";
+  byId("premium-mobile").value = "0800000000";
+  byId("premium-org").value = "บริษัทเอกชน";
+  byId("premium-mobile").dispatchEvent(new Event("blur"));
+  updatePremium();
+});
+
+const premiumFile = byId("premium-file");
+const premiumPicture = byId("premium-picture");
+function showPremiumPicture() {
+  if (premiumPicture.src) URL.revokeObjectURL(premiumPicture.src);
+  premiumPicture.removeAttribute("src");
+  const image = premiumFile.files[0];
+  if (image) premiumPicture.src = URL.createObjectURL(image);
+  premiumPicture.hidden = byId("premium-clear-image").hidden = !image;
+}
+premiumFile.addEventListener("change", showPremiumPicture);
+byId("premium-clear-image").addEventListener("click", () => {
+  premiumFile.value = "";
+  showPremiumPicture();
+});
+byId("premium-remove").addEventListener("click", () => {
+  premiumSelection = null;
+  updatePremium();
+});
+premiumForm.addEventListener("reset", () => {
+  queueMicrotask(() => {
+    premiumSelection = null;
+    setPremiumDocument();
+    byId("premium-mobile-error").hidden = true;
+    byId("premium-mobile").removeAttribute("aria-invalid");
+    showPremiumPicture();
+    updatePremium();
+  });
+});
+setPremiumDocument();
+updatePremium();
+
+function parseThaiDate(value) {
+  const parts = /^(\d{1,2})\/(\d{1,2})\/(\d{4})$/.exec(value.trim());
+  if (!parts) return null;
+  const day = Number(parts[1]);
+  const month = Number(parts[2]) - 1;
+  const year = Number(parts[3]) - 543;
+  const date = new Date(year, month, day);
+  if (date.getFullYear() !== year || date.getMonth() !== month || date.getDate() !== day) return null;
+  return date;
+}
+
+function formatThaiDate(date) {
+  const day = String(date.getDate()).padStart(2, "0");
+  const month = String(date.getMonth() + 1).padStart(2, "0");
+  return day + "/" + month + "/" + (date.getFullYear() + 543);
+}
+
+function parseBirthDate(value) {
+  const birth = parseThaiDate(value);
+  const today = new Date();
+  if (!birth || birth > today) return null;
+  let age = today.getFullYear() - birth.getFullYear();
+  if (today.getMonth() < birth.getMonth() || (today.getMonth() === birth.getMonth() && today.getDate() < birth.getDate())) age--;
+  return { birth, age, date: formatThaiDate(birth) };
+}
+
+const datePicker = byId("birth-picker");
+const pickerYears = byId("birth-years");
+const pickerDays = byId("birth-days");
+const monthFormat = new Intl.DateTimeFormat("th-TH-u-ca-gregory", {month: "long", year: "numeric"});
+const dayFormat = new Intl.DateTimeFormat("th-TH-u-ca-gregory", {day: "numeric", month: "short"});
+const weekdayFormat = new Intl.DateTimeFormat("th-TH", {weekday: "long"});
+let pickerInput;
+let selectedDate;
+let viewedMonth;
+let pickerToday;
+
+function renderPickerDays() {
+  const year = viewedMonth.getFullYear();
+  const month = viewedMonth.getMonth();
+  const lastDay = new Date(year, month + 1, 0).getDate();
+  byId("birth-year").textContent = selectedDate.getFullYear();
+  byId("birth-date").textContent = weekdayFormat.format(selectedDate).replace(/^วัน/, "") + ", " + dayFormat.format(selectedDate);
+  byId("birth-month").textContent = monthFormat.format(viewedMonth);
+  byId("birth-prev").disabled = year <= 1900 && month === 0;
+  byId("birth-next").disabled = pickerInput === cancerDOB && new Date(year, month + 1, 1) > pickerToday;
+  pickerDays.replaceChildren();
+  for (let day = 1; day <= lastDay; day++) {
+    const date = new Date(year, month, day);
+    const button = document.createElement("button");
+    button.type = "button";
+    button.textContent = day;
+    if (day === 1) button.style.gridColumnStart = date.getDay() + 1;
+    button.disabled = pickerInput === cancerDOB && date > pickerToday;
+    button.setAttribute("aria-label", day + " " + monthFormat.format(date));
+    button.setAttribute("aria-pressed", String(date.getTime() === selectedDate.getTime()));
+    if (date.getTime() === pickerToday.getTime()) button.setAttribute("aria-current", "date");
+    button.addEventListener("click", () => {
+      selectedDate = date;
+      renderPickerDays();
+      pickerDays.querySelector('[aria-pressed="true"]').focus({ preventScroll: true });
+    });
+    pickerDays.append(button);
+  }
+}
+
+function displayPickerView(years) {
+  byId("birth-calendar").hidden = years;
+  pickerYears.hidden = !years;
+  byId("birth-year").setAttribute("aria-pressed", String(years));
+  byId("birth-date").setAttribute("aria-pressed", String(!years));
+  if (!years) {
+    renderPickerDays();
+    return;
+  }
+  pickerYears.replaceChildren();
+  const lastYear = pickerInput === cancerDOB ? pickerToday.getFullYear() + 4 : Math.max(pickerToday.getFullYear() + 100, selectedDate.getFullYear());
+  for (let year = Math.min(1900, selectedDate.getFullYear()); year <= lastYear; year++) {
+    const button = document.createElement("button");
+    button.type = "button";
+    button.textContent = year;
+    button.disabled = pickerInput === cancerDOB && year > pickerToday.getFullYear();
+    button.setAttribute("aria-pressed", String(year === selectedDate.getFullYear()));
+    button.addEventListener("click", () => {
+      const month = viewedMonth.getMonth();
+      const lastDay = new Date(year, month + 1, 0).getDate();
+      selectedDate = new Date(year, month, Math.min(selectedDate.getDate(), lastDay));
+      if (pickerInput === cancerDOB && selectedDate > pickerToday) selectedDate = pickerToday;
+      viewedMonth = new Date(year, selectedDate.getMonth(), 1);
+      displayPickerView(false);
+      pickerDays.querySelector('[aria-pressed="true"]').focus({ preventScroll: true });
+    });
+    pickerYears.append(button);
+  }
+  const current = pickerYears.querySelector('[aria-pressed="true"]');
+  current.focus({ preventScroll: true });
+  current.scrollIntoView({ block: "center" });
+}
+
+function openDatePicker(input) {
+  pickerInput = input;
+  datePicker.setAttribute("aria-label", input === cancerDOB ? "เลือกวันเกิด" : "เลือกงวดความคุ้มครอง");
+  pickerToday = new Date();
+  pickerToday.setHours(0, 0, 0, 0);
+  selectedDate = parseThaiDate(input.value) ?? pickerToday;
+  if (input === cancerDOB && selectedDate > pickerToday) selectedDate = pickerToday;
+  viewedMonth = new Date(selectedDate.getFullYear(), selectedDate.getMonth(), 1);
+  displayPickerView(false);
+  datePicker.showModal();
+  pickerDays.querySelector('[aria-pressed="true"]').focus({ preventScroll: true });
+}
+
+for (const input of [cancerPeriod, cancerDOB]) {
+  input.addEventListener("click", () => openDatePicker(input));
+  input.addEventListener("keydown", event => {
+    if (event.key === "Enter" || event.key === "ArrowDown" || event.key === " ") {
+      event.preventDefault();
+      openDatePicker(input);
+    }
+  });
+  input.addEventListener("input", () => {
+    if (/^\d{8}$/.test(input.value)) input.value = input.value.replace(/^(\d{2})(\d{2})(\d{4})$/, "$1/$2/$3");
+  });
+  input.addEventListener("blur", updateCancerDialog);
+}
+byId("birth-year").addEventListener("click", () => displayPickerView(true));
+byId("birth-date").addEventListener("click", () => displayPickerView(false));
+byId("birth-prev").addEventListener("click", () => {
+  viewedMonth.setMonth(viewedMonth.getMonth() - 1);
+  renderPickerDays();
+});
+byId("birth-next").addEventListener("click", () => {
+  viewedMonth.setMonth(viewedMonth.getMonth() + 1);
+  renderPickerDays();
+});
+byId("birth-cancel").addEventListener("click", () => datePicker.close());
+byId("birth-ok").addEventListener("click", () => {
+  pickerInput.value = formatThaiDate(selectedDate);
+  datePicker.close();
+  updateCancerDialog();
+});
+
+function updateCancerDialog() {
+  const birth = parseBirthDate(cancerDOB.value);
+  byId("cancer-age").value = birth ? birth.age + " ปี" : "";
+  const period = parseThaiDate(cancerPeriod.value);
+  for (const [input, valid] of [[cancerPeriod, period], [cancerDOB, birth]]) {
+    const error = byId(input.getAttribute("aria-describedby"));
+    error.hidden = Boolean(valid) || !input.value || (input === document.activeElement && input.value.length < 10);
+    input.setAttribute("aria-invalid", String(!error.hidden));
+  }
+  cancerPlan.disabled = !birth;
+  if (!birth) cancerPlan.value = "";
+  cancerFrequency.disabled = !cancerPlan.value;
+  if (!cancerPlan.value) cancerFrequency.value = "";
+  byId("cancer-company").value = cancerPlan.value ? byId("insurer").value : "–";
+  byId("cancer-price").value = (cancerFrequency.value ? samplePrice : 0).toFixed(2);
+  byId("cancer-confirm").disabled = !period || !birth || !cancerGender.value || !cancerPlan.value || !cancerFrequency.value || !cancerDetails.value.trim();
+  return birth;
+}
+
+function openCancerDialog() {
+  const saved = premiumSelection?.product === cancerProduct ? premiumSelection : null;
+  cancerPeriod.value = saved?.period ?? cancerPeriod.defaultValue;
+  cancerDOB.value = saved?.date ?? "";
+  for (const radio of cancerGender) radio.checked = radio.value === saved?.gender;
+  cancerPlan.value = saved?.plan ?? "";
+  cancerFrequency.value = saved?.frequency ?? "";
+  cancerDetails.value = saved?.details ?? "";
+  updateCancerDialog();
+  cancerDialog.showModal();
+  cancerDOB.focus();
+}
+
+cancerForm.addEventListener("input", updateCancerDialog);
+byId("cancer-close").addEventListener("click", () => cancerDialog.close());
+byId("cancer-cancel").addEventListener("click", () => cancerDialog.close());
+cancerForm.addEventListener("submit", event => {
+  event.preventDefault();
+  const birth = updateCancerDialog();
+  if (!premiumReady() || byId("cancer-confirm").disabled) return;
+  premiumSelection = {
+    product: cancerProduct, period: formatThaiDate(parseThaiDate(cancerPeriod.value)),
+    date: birth.date, age: birth.age, gender: cancerGender.value, plan: cancerPlan.value,
+    frequency: cancerFrequency.value, details: cancerDetails.value.trim()
+  };
+  cancerDialog.close();
+  updatePremium();
+});
+
+const defaultDOB = byId("1-dob").value;
+const defaultAge = document.querySelector(".age").textContent;
+let applicationDay = "01";
+const defaultMonth = byId("application-month").value;
+const defaultYear = byId("application-year").value;
+premiumForm.addEventListener("submit", event => {
+  event.preventDefault();
+  updatePremium();
+  if (!premiumSelection) return;
+  const kind = premiumForm.elements.namedItem("document").value;
+  chooseIdentity([3], kind);
+  byId("3-card").value = kind === "card" ? premiumNumber.value : "";
+  byId("3-passport").value = kind === "passport" ? premiumNumber.value.trim() : "";
+  for (const key of ["prefix", "first", "last", "mobile", "org"]) {
+    byId("payer-" + key).value = byId("premium-" + key).value.trim();
+  }
+  const selected = premiumSelection;
+  const period = selected.period?.split("/");
+  applicationDay = period?.[0] ?? "01";
+  const month = period ? String(Number(period[1])) : defaultMonth;
+  const year = period?.[2] ?? defaultYear;
+  const monthLabel = byId("search-month").querySelector('option[value="' + month + '"]').textContent;
+  byId("application-month").replaceChildren(new Option(monthLabel, month));
+  byId("application-year").replaceChildren(new Option(year));
+  byId("1-dob").value = byId("2-dob").value = selected.date ?? defaultDOB;
+  if (selected.gender) byId("gender").value = selected.gender;
+  for (const label of document.querySelectorAll(".age")) label.textContent = selected.date ? selected.age + " ปี" : defaultAge;
+  byId("plan").replaceChildren(new Option(selected.plan ?? selected.product));
+  byId("sss-product").textContent = selected.product;
+  byId("sss-details").textContent = selected.details ?? "";
+  byId("sss-order").hidden = false;
+  byId("payer-org-row").hidden = false;
+  location.hash = "application";
+});
+
 const tabs = [...document.querySelectorAll("#main-tabs a")];
 const screens = [...document.querySelectorAll("[data-screen]")];
 const addressTabs = {
@@ -651,6 +1448,15 @@ function markCurrent(links, active) {
 
 function showScreen() {
   const [page, address] = location.hash.slice(1).split("/");
+  const isPremium = !page || page === "premium";
+  document.body.classList.toggle("premium-page", isPremium);
+  byId("premium").hidden = !isPremium;
+  if (datePicker.open) datePicker.close();
+  if (cancerDialog.open) cancerDialog.close();
+  if (isPremium) {
+    document.title = "เปิดใบแจ้งชำระ New App | Premium Order";
+    return;
+  }
   const tab = tabs.find(link => link.hash === "#" + page) ?? tabs[0];
   const isApplicationSearch = page === "applications";
   const route = isApplicationSearch ? page : tab.hash.slice(1);
@@ -1154,6 +1960,7 @@ function saveApplicationForSearch() {
   const entry = {
     id,
     reference: "CRI-DEMO-0001",
+    day: applicationDay,
     month: byId("application-month").value,
     year: byId("application-year").value,
     insured: insured.trim(),
@@ -1167,7 +1974,9 @@ function saveApplicationForSearch() {
   searchForm.reset();
   allStatuses.indeterminate = false;
   byId("search-month").value = entry.month;
-  byId("search-year").value = entry.year;
+  const searchYear = byId("search-year");
+  if (![...searchYear.options].some(option => option.value === entry.year)) searchYear.add(new Option(entry.year));
+  searchYear.value = entry.year;
   resetApplicationResults();
   location.hash = "applications";
 }
@@ -1186,7 +1995,7 @@ function filterApplications(entries, criteria) {
 
 const resultLabels = ["Application ID","Application อ้างอิง","งวดความคุ้มครอง","ชื่อ - นามสกุล ผู้เอาประกัน","ชื่อ - นามสกุล ผู้ชำระเบี้ย","ผู้แทน","สาขา","สถานะ Application"];
 function applicationValues(entry) {
-  return [entry.id, entry.reference, "01/" + entry.month.padStart(2, "0") + "/" + entry.year,
+  return [entry.id, entry.reference, (entry.day ?? "01") + "/" + entry.month.padStart(2, "0") + "/" + entry.year,
     entry.insured, entry.payer, entry.agent, entry.branch, statusOptions[entry.status].parentElement.textContent.trim()];
 }
 
