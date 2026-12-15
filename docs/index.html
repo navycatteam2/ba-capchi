@@ -79,6 +79,18 @@ button{padding:3px 8px;border:1px solid var(--control-border);border-radius:2px;
 .address-body{padding:25px 12px 11px;border:1px solid var(--border)}
 .address-body fieldset{margin:4px 0 0;padding:4px 12px 10px;border:1px solid var(--border);min-width:0}
 .address-body legend{padding:0 4px}
+.insured-address .address-tools{display:flex;flex-wrap:wrap;align-items:center;gap:6px}
+.insured-address .address-tools button{background:var(--section-blue)}
+.insured-address .address-tools select{width:auto}
+.insured-address .organization{padding:5px 0}
+.insured-address .organization label{display:flex;align-items:center;gap:5px;margin-bottom:4px}
+.insured-address .organization input[type=checkbox]{width:15px;height:15px;margin:0}
+.insured-address .organization input[list]{min-width:0}
+.insured-address button:disabled{cursor:default;color:var(--disabled-text);background:var(--disabled-bg);border-color:var(--disabled-border)}
+.insured-address .short-inputs input{min-width:0;max-width:40px}
+.insured-address .short-inputs label{flex:none}
+.insured-address .field>label,.insured-address .field>.label{font-size:15px}
+.insured-address .field output{white-space:nowrap}
 .address-body h2,.pending h1{margin:0;font-size:21px}
 .address-body p,.form-content>p{margin:4px 0;color:var(--navy);font-size:14px}
 .pending{min-height:155px}
@@ -114,19 +126,49 @@ footer{margin-top:92px;padding:3px 10px;text-align:center;font-size:13px}
 .beneficiary-dialog .beneficiary-buttons{justify-content:flex-end}
 .screen-reader{position:absolute;width:1px;height:1px;clip-path:inset(50%);overflow:hidden;white-space:nowrap}
 
+..health-content{min-width:0;font-size:15px;line-height:1.6}
 .health-content>.section-title{background:var(--section-health);margin-bottom:9px}
-.health-question h2{margin:0;padding:3px 5px;background:var(--section-blue);font-size:16px;font-weight:400}
-.health-answer{display:grid;grid-template-columns:12.5% 12.5% 25% 50%;align-items:center;min-height:54px;padding:4px 6px}
-.health-answer>label{padding-right:12px}
-.health-question textarea{width:100%;min-height:25px;padding:2px 5px;border:1px solid var(--control-border);border-radius:2px;font-size:15px}
-.health-question textarea:disabled{background:var(--disabled-bg);border-color:var(--disabled-border)}
-.health-conditions{margin-left:12.5%;padding:0 0 8px}
-.health-conditions label{display:block;line-height:24px}
-.smoking-row{display:grid;grid-template-columns:14% 13% 10% 13% 13% 4% 4% 1fr;align-items:center;gap:6px;margin:0 5px 6px 12.5%}
-.health-answer .input-group input{width:40%}
-.drink-condition{justify-self:center;width:57%}
-.health-question input[type=checkbox],.tax-choices input{vertical-align:middle}
-.muted-title{background:var(--section-gray)}
+.health-question{margin-top:12px}
+.health-question h2{margin:0 0 6px;padding:4px 8px;background:var(--section-blue);font-size:16px;font-weight:400}
+.health-question label{display:inline-flex;align-items:center;gap:6px}
+.health-question input:is([type=checkbox],[type=radio]){flex:none;width:16px;height:16px;margin:0;accent-color:var(--link)}
+.health-line,.health-options{display:flex;flex-wrap:wrap;align-items:center;gap:6px 18px}
+.health-line{padding:4px 10px}
+.health-line .detail{flex:1 1 260px;min-width:0}
+.health-line .detail input{flex:1;min-width:75px;width:0}
+.health-line .short{flex:0 1 240px}
+.health-line .quantity{width:76px}
+.health-line label{white-space:nowrap}
+.health-line .detail{white-space:normal}
+.health-line .health-options label{white-space:normal}
+.family-scroll{overflow-x:auto}
+.family-history{border-collapse:collapse;width:100%;min-width:820px}
+.family-history :is(td,th){border:1px solid #aab7c8;padding:5px 10px}
+.family-history thead{background:#c1e9f6}
+.family-history tbody th{text-align:left;font-weight:400;width:15%}
+.family-history tbody :is(td:nth-child(2),td:nth-child(3)){width:8%;text-align:center}
+.family-history tbody td:nth-child(4){width:26%}
+.family-history tfoot{background:var(--table-row);font-size:14px}
+.family-history .health-options{gap:4px 14px}
+.family-history td:last-child .health-options{display:grid;grid-template-columns:10.5em 8em max-content}
+.family-history td:last-child label{white-space:nowrap;justify-self:start}
+.family-history .health-options+.health-options{margin-top:3px}
+.health-conditions{display:grid;grid-template-columns:3fr 2fr;gap:7px 18px;padding:5px 10px 10px}
+.health-conditions label{align-items:baseline}
+.health-conditions input[type=checkbox]{align-self:start;margin-top:4px}
+.health-followup{padding:5px 0;border-block:1px solid var(--disabled-border);background:#f8fafd}
+.smoking-row>label:first-child{min-width:118px}
+@media(max-width:900px){
+  .health-conditions{grid-template-columns:1fr}
+  .health-line{gap:8px 12px}
+  .health-line .detail{flex-basis:100%}
+  .health-line .detail input{min-width:0}
+  .health-line label{white-space:normal}
+}
+.tax-choices input{vertical-align:middle}
+.health-followup fieldset{min-width:0;margin:0;border:0}
+#tumor-details{padding:0}
+muted-title{background:var(--section-gray)}
 .tax-choices{display:flex;gap:74px;padding:5px 0 9px 12.5%}
 .pdpa-button{width:228px;min-height:29px;margin:4px 0;background:var(--notice)}
 .document-content>.tabs{margin-top:8px}
@@ -244,9 +286,23 @@ input[type=checkbox],input[type=radio]{accent-color:var(--link)}
       <div class="row"><div class="field "><label for="province">จังหวัด :</label><select id="province" ><option>•••โปรดระบุ•••</option><option>กรุงเทพมหานคร</option></select></div><div class="field "><label for="district">อำเภอ :</label><select id="district" disabled><option>•••โปรดระบุ•••</option><option>เขตบางรัก</option></select></div><div class="field "><label for="subdistrict">ตำบล :</label><select id="subdistrict" disabled><option>•••โปรดระบุ•••</option><option>แขวงสีลม</option></select></div><div class="field"><span class="label">รหัสไปรษณีย์ :</span><span><output id="postcode" aria-live="polite"></output></span></div></div>
       <div class="row"><div class="field "><label for="address-phone-1">เบอร์โทรศัพท์ (1) :</label><input id="address-phone-1" type="tel"></div><div class="field "><label for="address-phone-2">เบอร์โทรศัพท์ (2) :</label><input id="address-phone-2" type="tel"></div></div>
     </fieldset>
-    <section id="pending-address" hidden>
-      <h2 id="pending-address-title"></h2>
-      <p>รอเพิ่มฟอร์มที่อยู่จากภาพตัวอย่าง</p>
+    <section id="insured-work" class="insured-address" hidden>
+      <div class="address-tools">
+        <button type="button" data-add-address>+ เพิ่มที่อยู่ใหม่</button>
+        <button type="button" data-copy-from="registered">คัดลอกตามที่อยู่บัตรประชาชน</button>
+        <select aria-label="เลือกที่อยู่ที่ทำงาน" hidden></select>
+      </div>
+      <p id="work-status" role="status" hidden></p>
+      <datalist id="work-organizations"></datalist>
+    </section>
+    <section id="insured-contact" class="insured-address" hidden>
+      <div class="address-tools">
+        <button type="button" data-add-address>+ เพิ่มที่อยู่ใหม่</button>
+        <button type="button" data-copy-from="registered">คัดลอกตามที่อยู่บัตรประชาชน</button>
+        <button type="button" data-copy-from="work">คัดลอกตามที่อยู่ที่ทำงาน</button>
+        <select aria-label="เลือกที่อยู่ติดต่อ" hidden></select>
+      </div>
+      <p id="contact-status" role="status" hidden></p>
     </section>
   </div>
 </div>
@@ -348,71 +404,123 @@ input[type=checkbox],input[type=radio]{accent-color:var(--link)}
 <section data-screen="health" hidden>
   <div class="panel"><div class="form-content health-content">
     <h1 class="section-title">แถลงสุขภาพ</h1>
-    <section class="health-question" data-question="1" aria-labelledby="health-question-1">
-      <h2 id="health-question-1">1. ผู้ขอเอาประกันภัย หรือบิดา - มารดา หรือพี่น้อง หรือบุตร เคยเป็น หรือเสียชีวิตเนื่องจากโรคมะเร็งหรือไม่ ?</h2>
-      <div class="health-answer"><label><input type="radio" name="health-1" value="no"> ไม่เคย</label><label><input type="radio" name="health-1" value="yes"> เคย</label></div>
-      
+        <section class="health-question" aria-labelledby="health-question-1">
+      <h2 id="health-question-1">7.1 บิดา-มารดา พี่น้อง หรือบุตร เคยเป็นหรือเสียชีวิตเนื่องจากโรคมะเร็งหรือไม่</h2>
+      <div class="family-scroll">
+        <table class="family-history" aria-labelledby="health-question-1">
+          <thead><tr><th scope="col">บุคคล</th><th scope="col">ไม่เคย</th><th scope="col">เคย</th><th scope="col">เพศชาย</th><th scope="col">เพศหญิง</th></tr></thead>
+          <tbody id="family-history-rows"></tbody>
+          <tfoot><tr><td colspan="5">หากเคย โปรดทำเครื่องหมายเลือกชนิดโรคในแถวของบุคคลนั้น</td></tr></tfoot>
+        </table>
+      </div>
     </section>
     <section class="health-question" data-question="2" aria-labelledby="health-question-2">
-      <h2 id="health-question-2">2. ในช่วงระยะเวลา 5 ปีที่ผ่านมาผู้ขอเอาประกันภัยเคยได้รับการผ่าตัดหรือไม่ ?</h2>
-      <div class="health-answer"><label><input type="radio" name="health-2" value="no"> ไม่เคย</label><label><input type="radio" name="health-2" value="yes"> เคย</label><label for="health-detail-2">สาเหตุของการผ่าตัด / เมื่อ (เดือน/ปี) / ชื่อสถานพยาบาล</label><textarea id="health-detail-2" data-when-yes rows="1" disabled></textarea></div>
-      
+      <h2 id="health-question-2">7.2 ในช่วง 5 ปีที่ผ่านมา เคยได้รับการผ่าตัดหรือไม่</h2>
+      <div class="health-line">
+        <div class="health-options"><label><input type="radio" name="health-2" value="no"> ไม่เคย</label><label><input type="radio" name="health-2" value="yes"> เคย</label></div>
+        <label class="detail">สาเหตุ <input id="health-detail-2" data-when-yes disabled></label>
+      </div>
+      <div class="health-line">
+        <label class="detail short">เมื่อ (เดือน/ปี) <input id="health-operation-date" data-when-yes disabled></label>
+        <label class="detail">ชื่อสถานพยาบาล <input id="health-operation-hospital" data-when-yes disabled></label>
+      </div>
     </section>
     <section class="health-question" data-question="3" aria-labelledby="health-question-3">
-      <h2 id="health-question-3">3. ผู้ขอเอาประกันภัยเคยได้รับการรักษาจากแพทย์ด้วยโรคประจำตัวหรือไม่ ?</h2>
-      <div class="health-answer"><label><input type="radio" name="health-3" value="no"> ไม่เคย</label><label><input type="radio" name="health-3" value="yes"> เคย</label><label for="health-detail-3">โปรดระบุโรค / รักษาที่โรงพยาบาล / เมื่อ (เดือน/ปี)</label><textarea id="health-detail-3" data-when-yes rows="1" disabled></textarea></div>
-      
+      <h2 id="health-question-3">7.3 เคยได้รับการรักษาจากแพทย์ด้วยโรคประจำตัวหรือไม่</h2>
+      <div class="health-line">
+        <div class="health-options"><label><input type="radio" name="health-3" value="no"> ไม่เคย</label><label><input type="radio" name="health-3" value="yes"> เคย</label></div>
+        <label class="detail">โปรดระบุโรค <input id="health-detail-3" data-when-yes disabled></label>
+      </div>
+      <div class="health-line">
+        <label class="detail">รักษาที่โรงพยาบาล <input id="health-chronic-hospital" data-when-yes disabled></label>
+        <label class="detail short">เมื่อ (เดือน/ปี) <input id="health-chronic-date" data-when-yes disabled></label>
+      </div>
     </section>
-    <section class="health-question" data-question="4" aria-labelledby="health-question-4">
-      <h2 id="health-question-4">4. ภายในระยะเวลา 5 ปีที่ผ่านมาจนถึงปัจจุบัน ท่านเคยได้รับเชื้อ หรือมีอาการ หรือเคยได้รับการรักษา หรือขณะนี้รับการรักษาอยู่ หรือเคยได้รับการบอกเล่าจากแพทย์ด้วยโรคต่อไปนี้หรือไม่ ? (สามารถเลือกได้มากกว่า 1 ข้อ)</h2>
-      <div class="health-answer"><label><input type="radio" name="health-4" value="no"> ไม่เคย</label><label><input type="radio" name="health-4" value="yes"> เคย</label></div>
-      <div class="health-conditions" aria-label="โรคที่ระบุได้มากกว่าหนึ่งข้อ"><label><input type="checkbox" data-when-yes disabled> มะเร็ง เนื้องอก ก้อนเนื้อ ตุ่มเนื้อ ซีสต์ ถุงน้ำ ทั้งภายในและภายนอกร่างกาย</label>
-<label><input type="checkbox" data-when-yes disabled> โรคหลอดเลือดสมอง (Stroke) โรคเกี่ยวกับสมองผิดปกติ โรคลมชัก</label>
-<label><input type="checkbox" data-when-yes disabled> โรคหัวใจ หรือมีอาการเจ็บหน้าอก คลื่นหัวใจผิดปกติ ใจสั่น หัวใจเต้นผิดจังหวะ</label>
-<label><input type="checkbox" data-when-yes disabled> โรคเบาหวานที่ต้องฉีดอินซูลินหรือทานยารักษา หรือ น้ำตาลในเลือดเกิน 100 mg/dL</label>
-<label><input type="checkbox" data-when-yes disabled> โรคความดันโลหิตสูงที่ต้องทานยารักษาหรือความดันโลหิตเกิน 130/80 mmHg</label>
-<label><input type="checkbox" data-when-yes disabled> โรคไขมันในเลือดสูง คอเลสเตอรอลมากกว่า 200 mg/dL ไตรกลีเซอไรด์มากกว่า 150 mg/dL ไขมันเลวมากกว่า 130 mg/dL</label>
-<label><input type="checkbox" data-when-yes disabled> โรคไตเรื้อรัง (ยังต้องรักษาต่อเนื่อง) หรือไตวาย ตัวบวม โปรตีนรั่วในปัสสาวะ</label>
-<label><input type="checkbox" data-when-yes disabled> วัณโรคปอด น้ำท่วมปอด ปอดอุดกั้นเรื้อรัง พังผืดในปอด โรคปอดอักเสบเรื้อรัง (รักษาเกิน 1 เดือน)</label>
-<label><input type="checkbox" data-when-yes disabled> โรคไวรัสตับอักเสบและพาหะชนิด B,C,D,E หรือโรคตับแข็ง ตับอักเสบ ตัวเหลือง ตาเหลือง มีน้ำในช่องท้อง</label>
-<label><input type="checkbox" data-when-yes disabled> นิ่วทุกชนิด</label>
-<label><input type="checkbox" data-when-yes disabled> โรคเอสแอลอี (SLE) โรครูมาตอยด์ กล้ามเนื้ออ่อนแรง หรือโรคเกี่ยวกับระบบภูมิคุ้มกัน</label>
-<label><input type="checkbox" data-when-yes disabled> โรคหลอดเลือดดำอุดตัน (DVT) มีประวัติลิ่มเลือดอุดตัน มีประวัติทานยาละลายลิ่มเลือด</label>
-<label><input type="checkbox" data-when-yes disabled> ลำไส้ใหญ่อักเสบเรื้อรัง หรือโรคริดสีดวงทวารอักเสบเรื้อรัง (รักษาเกิน 1 เดือน)</label>
-<label><input type="checkbox" data-when-yes disabled> โรคเอดส์ หรือมีเลือดบวกต่อไวรัส HIV หรือติดเชื้อเอชพีวี (HPV) เซลล์ปากมดลูกผิดปกติ หรือปากมดลูกช่องคลอดอักเสบเรื้อรัง</label>
-<label><input type="checkbox" data-when-yes disabled> พิการ (ตาบอด หูหนวก)</label></div>
+    <section class="health-question" aria-labelledby="health-question-4">
+      <h2 id="health-question-4">7.4 เคยได้รับเชื้อ มีอาการ ได้รับการรักษา กำลังรักษาอยู่ หรือแพทย์เคยสงสัยว่ามีโรคต่อไปนี้หรือไม่ (เลือกได้มากกว่า 1 ข้อ)</h2>
+      <div class="health-conditions" id="health-conditions">
+        <label><input type="checkbox" id="health-tumor"> มะเร็ง เนื้องอก ก้อนเนื้อ ตุ่มเนื้อ ซีสต์ ถุงน้ำ ทั้งภายในและภายนอกร่างกาย</label>
+        <label><input type="checkbox"> โรคไวรัสตับอักเสบและพาหะชนิด B, C</label>
+        <label><input type="checkbox"> โรคตับแข็ง ตับอักเสบ ตัวเหลือง ตาเหลือง มีน้ำในช่องท้อง</label>
+        <label><input type="checkbox"> ติดเชื้อเอชพีวี (HPV) เซลล์ปากมดลูกผิดปกติ</label>
+        <label><input type="checkbox"> ปากมดลูกหรือช่องคลอดอักเสบเรื้อรัง เลือดออกผิดปกติทางช่องคลอด</label>
+        <label><input type="checkbox"> ลำไส้ใหญ่อักเสบเรื้อรัง</label>
+        <label><input type="checkbox"> ปอดอุดกั้นเรื้อรัง พังผืดในปอด ปอดอักเสบเรื้อรัง (รักษาเกิน 1 เดือน)</label>
+        <label><input type="checkbox"> โรคริดสีดวงทวารอักเสบเรื้อรัง</label>
+        <label><input type="checkbox"> โรคเอดส์ หรือมีเลือดบวกต่อไวรัส HIV</label>
+        <label><input type="checkbox"> น้ำหนักลดไม่ทราบสาเหตุ 5 กก. ใน 1 เดือน</label>
+        <label><input type="checkbox"> อาการปวดเรื้อรัง</label>
+        <label><input type="checkbox" id="health-none"> ไม่เคย</label>
+      </div>
+      <div class="health-followup">
+        <fieldset id="tumor-details" disabled>
+          <legend class="screen-reader">รายละเอียดเนื้องอก ก้อนเนื้อ ตุ่มเนื้อ หรือซีสต์</legend>
+          <div class="health-line">
+            <label class="detail">หากมีเนื้องอก ก้อนเนื้อ ตุ่มเนื้อ ซีสต์ โปรดระบุประเภท <input id="tumor-type"></label>
+            <label class="detail">อวัยวะที่เป็น <input id="tumor-organ"></label>
+          </div>
+          <div class="health-line health-options">
+            <label><input type="radio" name="tumor-surgery" value="none"> ยังเป็นอยู่และยังไม่ได้ผ่าตัด</label>
+            <label><input type="radio" name="tumor-surgery" value="recent"> ผ่าตัดออกแล้วไม่เกิน 2 ปีก่อนขอเอาประกันภัย</label>
+            <label><input type="radio" name="tumor-surgery" value="past"> ผ่าตัดออกแล้วเกิน 2 ปีก่อนขอเอาประกันภัย</label>
+          </div>
+          <fieldset id="surgery-details" class="health-line" disabled>
+            <legend class="screen-reader">ข้อมูลการผ่าตัด</legend>
+            <label class="detail short">ผ่าตัดเมื่อ (เดือน/ปี) <input id="tumor-date"></label>
+            <label class="detail">โรงพยาบาล <input id="tumor-hospital"></label>
+            <div class="health-options" role="group" aria-label="ผลตรวจเนื้อเยื่อ">ผลตรวจเนื้อเยื่อ <label><input type="radio" name="tissue" value="normal"> ปกติ</label><label><input type="radio" name="tissue" value="abnormal"> ไม่ปกติ</label></div>
+          </fieldset>
+          <div class="health-line">
+            <div class="health-options" role="group" aria-label="แพทย์นัดติดตามผลทุก">แพทย์นัดติดตามผลทุก <label><input type="radio" name="follow-up" value="0"> 3 เดือน</label><label><input type="radio" name="follow-up" value="1"> 6 เดือน</label><label><input type="radio" name="follow-up" value="2"> 1 ปี</label><label><input type="radio" name="follow-up" value="3"> มากกว่า 1 ปี</label></div>
+            <div class="health-options" role="group" aria-label="อาการปัจจุบัน">อาการปัจจุบัน <label><input type="radio" name="current-symptoms" value="normal"> ปกติ</label><label><input type="radio" name="current-symptoms" value="treatment"> รักษาอยู่</label></div>
+          </div>
+        </fieldset>
+        <div class="health-line"><label class="detail">สถานพยาบาลที่รักษา / รายละเอียดโรคหรืออาการ <input id="health-treatment" disabled></label></div>
+      </div>
     </section>
     <section class="health-question" data-question="5" aria-labelledby="health-question-5">
-      <h2 id="health-question-5">5. ท่านเคยสูบบุหรี่และโรคที่เกี่ยวกับการสูบบุหรี่ ?</h2>
-      <div class="health-answer"><label><input type="radio" name="health-5" value="no"> ไม่สูบ</label><label><input type="radio" name="health-5" value="yes"> สูบ</label></div>
-      <div class="smoking-row" data-smoking-row>
- <label><input type="checkbox" data-when-yes data-smoking-toggle disabled> สูบบุหรี่มวน วันละ</label>
- <input type="number" aria-label="จำนวนสูบบุหรี่มวนต่อวัน" min="0" data-smoking-detail disabled><span>มวน/วัน</span>
- <label for="health-cigarette-years">สูบเป็นเวลานาน</label><input id="health-cigarette-years" type="number" min="0" data-smoking-detail disabled><span>ปี</span>
- <label for="health-cigarette-condition">โรค</label><textarea id="health-cigarette-condition" rows="1" data-smoking-detail disabled></textarea>
- </div><div class="smoking-row" data-smoking-row>
- <label><input type="checkbox" data-when-yes data-smoking-toggle disabled> สูบบุหรี่ไฟฟ้า วันละ</label>
- <input type="number" aria-label="จำนวนสูบบุหรี่ไฟฟ้าต่อวัน" min="0" data-smoking-detail disabled><span>พัฟ/วัน</span>
- <label for="health-vape-years">สูบเป็นเวลานาน</label><input id="health-vape-years" type="number" min="0" data-smoking-detail disabled><span>ปี</span>
- <label for="health-vape-condition">โรค</label><textarea id="health-vape-condition" rows="1" data-smoking-detail disabled></textarea>
- </div>
+      <h2 id="health-question-5">7.5 การสูบบุหรี่และโรคที่เกี่ยวข้อง</h2>
+      <div class="health-line">
+        <div class="health-options"><label><input type="radio" name="health-5" value="no"> ไม่สูบ</label><label><input type="radio" name="health-5" value="yes"> สูบ</label></div>
+      </div>
+      <div class="health-line smoking-row" data-smoking-row>
+        <label><input type="checkbox" data-smoking-toggle data-when-yes disabled> บุหรี่มวน</label>
+        <label>วันละ <input class="quantity" id="health-cigarette-count" type="number" min="0" data-smoking-detail disabled> มวน</label>
+        <label>นาน <input class="quantity" id="health-cigarette-years" type="number" min="0" data-smoking-detail disabled> ปี</label>
+        <label class="detail">โรค <input id="health-cigarette-condition" data-smoking-detail disabled></label>
+      </div>
+      <div class="health-line smoking-row" data-smoking-row>
+        <label><input type="checkbox" data-smoking-toggle data-when-yes disabled> บุหรี่ไฟฟ้า</label>
+        <label>วันละ <input class="quantity" id="health-vape-count" type="number" min="0" data-smoking-detail disabled> พัฟ</label>
+        <label>นาน <input class="quantity" id="health-vape-years" type="number" min="0" data-smoking-detail disabled> ปี</label>
+        <label class="detail">โรค <input id="health-vape-condition" data-smoking-detail disabled></label>
+      </div>
     </section>
     <section class="health-question" data-question="6" aria-labelledby="health-question-6">
-      <h2 id="health-question-6">6. ท่านเคยดื่มสุรา หรือสิ่งมึนเมา และโรคที่เกี่ยวกับการดื่มสุรา พิษสุราเรื้อรังหรือไม่ ?</h2>
-      <div class="health-answer"><label><input type="radio" name="health-6" value="no"> ไม่ดื่ม</label><label><input type="radio" name="health-6" value="yes"> ดื่ม</label><div class="input-group"><label for="health-drink-count">จำนวน</label><input id="health-drink-count" type="number" min="0" data-when-yes disabled><span>ครั้ง / สัปดาห์</span></div><div class="input-group drink-condition"><label for="health-drink-condition">โรค</label><textarea id="health-drink-condition" rows="1" data-when-yes disabled></textarea></div></div>
-      
+      <h2 id="health-question-6">7.6 เคยดื่มสุราหรือสิ่งมึนเมา และมีโรคที่เกี่ยวข้องหรือพิษสุราเรื้อรังหรือไม่</h2>
+      <div class="health-line">
+        <div class="health-options"><label><input type="radio" name="health-6" value="no"> ไม่ดื่ม</label><label><input type="radio" name="health-6" value="yes"> ดื่ม</label></div>
+        <label><input class="quantity" id="health-drink-count" type="number" min="0" aria-label="จำนวนครั้งที่ดื่มต่อสัปดาห์" data-when-yes disabled> ครั้ง/สัปดาห์</label>
+        <label class="detail">โรค <input id="health-drink-condition" data-when-yes disabled></label>
+      </div>
     </section>
     <section class="health-question" data-question="7" aria-labelledby="health-question-7">
-      <h2 id="health-question-7">7. ท่านเคยเสพสารเสพติดใดๆ หรือเกี่ยวกับการค้ายาเสพติด หรือเคยต้องโทษคดีเกี่ยวกับการเสพติดหรือไม่ ?</h2>
-      <div class="health-answer"><label><input type="radio" name="health-7" value="no"> ไม่เคย</label><label><input type="radio" name="health-7" value="yes"> เคย</label><label for="health-detail-7">ถ้าเคยระบุรายละเอียด</label><textarea id="health-detail-7" data-when-yes rows="1" disabled></textarea></div>
-      
+      <h2 id="health-question-7">7.7 มีประกันภัยโรคมะเร็งหรือประกันอื่นที่คุ้มครองโรคมะเร็งหรือไม่</h2>
+      <div class="health-line">
+        <div class="health-options"><label><input type="radio" name="health-7" value="no"> ไม่มี</label><label><input type="radio" name="health-7" value="yes"> มี</label></div>
+        <label class="detail">บริษัท <input id="health-detail-7" data-when-yes disabled></label>
+        <label class="detail">จำนวนเงินเอาประกันภัย <input id="health-insured-amount" type="number" min="0" step="0.01" data-when-yes disabled> บาท</label>
+      </div>
     </section>
     <section class="health-question" data-question="8" aria-labelledby="health-question-8">
-      <h2 id="health-question-8">8. ท่านเคยถูกปฏิเสธการขอเอาประกันชีวิต หรือประกันภัยอุบัติเหตุ หรือประกันสุขภาพ หรือประกันภัยโรคร้ายแรง หรือปฏิเสธการต่ออายุสัญญาประกันภัย หรือถูกเรียกเก็บเบี้ยประกันภัยเพิ่ม สำหรับการประกันภัยดังกล่าวหรือไม่ ?</h2>
-      <div class="health-answer"><label><input type="radio" name="health-8" value="no"> ไม่เคย</label><label><input type="radio" name="health-8" value="yes"> เคย</label><label for="health-detail-8">โปรดให้รายละเอียด / บริษัท / สาเหตุ</label><textarea id="health-detail-8" data-when-yes rows="1" disabled></textarea></div>
-      
+      <h2 id="health-question-8">7.8 เคยถูกปฏิเสธการขอเอาประกันภัยโรคร้ายแรง ปฏิเสธต่ออายุ หรือเรียกเก็บเบี้ยเพิ่มสำหรับการประกันภัยดังกล่าวหรือไม่</h2>
+      <div class="health-line">
+        <div class="health-options"><label><input type="radio" name="health-8" value="no"> ไม่เคย</label><label><input type="radio" name="health-8" value="yes"> เคย</label></div>
+        <label class="detail">บริษัท <input id="health-detail-8" data-when-yes disabled></label>
+        <label class="detail">สาเหตุ <input id="health-decline-reason" data-when-yes disabled></label>
+      </div>
     </section>
-  </div></div>
+</div></div>
   <div class="actions between"><a class="back" href="#beneficiary">ย้อนกลับ</a><a class="next" href="#documents">ถัดไป</a></div>
 </section>
 <section data-screen="documents" hidden>
@@ -563,8 +671,8 @@ function showScreen() {
   const isFirst = active === links[0];
   if (route === "insured") {
     byId("registered-address").hidden = !isFirst;
-    byId("pending-address").hidden = isFirst;
-    byId("pending-address-title").textContent = active.textContent;
+    byId("insured-work").hidden = active.hash !== "#insured/work";
+    byId("insured-contact").hidden = active.hash !== "#insured/contact";
   } else {
     byId("payer-contact").hidden = !isFirst;
     byId("payer-work").hidden = isFirst;
@@ -627,12 +735,24 @@ function bindAddress(prefix = "", suffix = "") {
   const subdistrict = get("subdistrict");
   const postcode = get("postcode");
 
+  const insuredAddress = province.closest('[data-screen="insured"]');
+  if (insuredAddress) {
+    district.add(new Option("สายไหม"));
+    subdistrict.add(new Option("คลองถนน"));
+  }
+
   function update() {
     district.disabled = province.selectedIndex === 0;
     if (district.disabled) district.selectedIndex = 0;
     subdistrict.disabled = district.selectedIndex === 0;
+    if (insuredAddress) {
+      for (const option of [...subdistrict.options].slice(1)) {
+        option.hidden = option.disabled = option.index !== district.selectedIndex;
+      }
+      if (subdistrict.selectedIndex !== district.selectedIndex) subdistrict.selectedIndex = 0;
+    }
     if (subdistrict.disabled) subdistrict.selectedIndex = 0;
-    postcode.value = subdistrict.selectedIndex > 0 ? "10500" : "";
+    postcode.value = subdistrict.selectedIndex > 0 ? (subdistrict.value === "คลองถนน" ? "10220" : "10500") : "";
   }
   for (const select of [province, district, subdistrict]) {
     select.addEventListener("change", update);
@@ -661,7 +781,118 @@ byId("copy-address").addEventListener("click", () => {
   setStatus("address-status", "ยังไม่มีข้อมูลที่อยู่ติดต่อของผู้เอาประกันสำหรับคัดลอก");
 });
 
+const registeredAddress = byId("registered-address");
+const addressTemplate = registeredAddress.cloneNode(true);
+const addressEntries = { registered: "" };
+const addressFields = [...addressTemplate.querySelectorAll("input, select")].map(field => field.id);
+
+function setupOrganization(form, prefix) {
+  const place = byId(prefix + "place");
+  const field = place.closest(".field");
+  const organization = document.createElement("div");
+  organization.className = "organization";
+  organization.innerHTML = `
+    <label><input type="checkbox"> มีหน่วยงาน เช่น โรงเรียน/อบต./เทศบาล/บริษัท เป็นต้น</label>
+    <div class="input-group"><button type="button" disabled>เพิ่มใหม่</button></div>`;
+  const toggle = organization.querySelector("input");
+  const add = organization.querySelector("button");
+  const names = byId("work-organizations");
+  field.querySelector("label").textContent = "ชื่อหน่วยงาน :";
+  field.append(organization);
+  add.before(place);
+  place.setAttribute("list", names.id);
+  place.disabled = true;
+  toggle.addEventListener("change", () => {
+    place.disabled = add.disabled = !toggle.checked;
+    if (toggle.checked) place.focus();
+  });
+  add.addEventListener("click", () => {
+    const name = place.value.trim();
+    if (!name) {
+      setStatus("work-status", "กรุณากรอกชื่อหน่วยงาน");
+      place.focus();
+      return;
+    }
+    if (![...names.options].some(option => option.value === name)) {
+      names.append(new Option(name, name));
+    }
+    setStatus("work-status", "เพิ่มชื่อหน่วยงานในรายการแล้ว");
+  });
+  const numberRow = field.closest(".row");
+  numberRow.prepend(field);
+  numberRow.before(form.querySelector("select").closest(".row"));
+}
+
+function copyInsuredAddress(from, to) {
+  const source = addressEntries[from];
+  const target = addressEntries[to];
+  const values = {};
+  for (const key of addressFields) {
+    const field = byId(source + key);
+    values[key] = field.disabled || field.selectedIndex === 0 ? "" : field.value.trim();
+  }
+  if (!Object.values(values).some(Boolean)) {
+    setStatus(to + "-status", "กรุณากรอกข้อมูลที่อยู่ต้นทางก่อนคัดลอก");
+    return;
+  }
+  if (to === "work") {
+    const toggle = byId(target + "place").closest(".organization").querySelector("input[type=checkbox]");
+    toggle.checked = Boolean(values.place);
+    toggle.dispatchEvent(new Event("change"));
+  }
+  for (const key of addressFields) {
+    const field = byId(target + key);
+    if (field.tagName === "SELECT" && !values[key]) field.selectedIndex = 0;
+    else field.value = values[key];
+  }
+  byId(target + "province").dispatchEvent(new Event("change"));
+  setStatus(to + "-status", "คัดลอกที่อยู่แล้ว");
+}
+
+function setupInsuredAddresses(type, title) {
+  const section = byId("insured-" + type);
+  const picker = section.querySelector("select");
+  const forms = [];
+  function selectAddress() {
+    for (const form of forms) form.hidden = form.id !== picker.value;
+    addressEntries[type] = picker.value + "-";
+    setStatus(type + "-status");
+  }
+  function addAddress() {
+    const number = forms.length + 1;
+    const form = addressTemplate.cloneNode(true);
+    form.id = type + "-address-" + number;
+    const prefix = form.id + "-";
+    form.querySelector("legend").textContent = title;
+    for (const field of form.querySelectorAll("[id]")) field.id = prefix + field.id;
+    for (const label of form.querySelectorAll("label[for]")) label.htmlFor = prefix + label.htmlFor;
+    section.append(form);
+    if (type === "work") setupOrganization(form, prefix);
+    const update = bindAddress(prefix);
+    if (number === 1) {
+      byId(prefix + "province").value = "กรุงเทพมหานคร";
+      byId(prefix + "district").value = "สายไหม";
+      byId(prefix + "subdistrict").value = "คลองถนน";
+      update();
+    }
+    forms.push(form);
+    picker.add(new Option("ที่อยู่ที่ " + number, form.id));
+    picker.hidden = number === 1;
+    picker.value = form.id;
+    selectAddress();
+    if (number > 1) form.querySelector("input, select").focus();
+  }
+  picker.addEventListener("change", selectAddress);
+  section.querySelector("[data-add-address]").addEventListener("click", addAddress);
+  for (const button of section.querySelectorAll("[data-copy-from]")) {
+    button.addEventListener("click", () => copyInsuredAddress(button.dataset.copyFrom, type));
+  }
+  addAddress();
+}
+
 bindAddress();
+setupInsuredAddresses("work", "ที่อยู่ที่ทำงานของผู้เอาประกัน");
+setupInsuredAddresses("contact", "ที่อยู่ที่สามารถติดต่อได้ (ที่อยู่ที่ส่งเอกสาร) ของผู้เอาประกัน");
 bindAddress("payer-");
 
 const beneficiaryForm = byId("beneficiary-form");
@@ -773,6 +1004,64 @@ beneficiaryForm.addEventListener("submit", event => {
   beneficiaryDialog.close();
   byId("beneficiary-notice").textContent = "บันทึกรายการผู้รับผลประโยชน์แล้ว";
 });
+
+const familyRows = byId("family-history-rows");
+const cancerTypes = ["มะเร็งเม็ดเลือดขาว","มะเร็งจอตา","มะเร็งลำไส้","มะเร็งเต้านม","มะเร็งมดลูก","มะเร็งปากมดลูก","มะเร็งรังไข่"];
+for (const relation of ["บิดา-มารดา", "พี่น้อง", "บุตร"]) {
+  const row = familyRows.insertRow();
+  row.dataset.question = "1";
+  const heading = document.createElement("th");
+  heading.scope = "row";
+  heading.textContent = relation;
+  row.append(heading);
+  for (const [value, answer] of [["no", "ไม่เคย"], ["yes", "เคย"]]) {
+    const choice = document.createElement("input");
+    choice.type = "radio";
+    choice.name = "health-family-" + relation;
+    choice.value = value;
+    choice.setAttribute("aria-label", relation + " " + answer);
+    row.insertCell().append(choice);
+  }
+  for (const [sex, groups] of [["เพศชาย", [[0], [1], [2]]], ["เพศหญิง", [[0, 1, 4], [2, 3], [5, 6]]]]) {
+    const cell = row.insertCell();
+    for (const group of groups) {
+      const line = document.createElement("div");
+      line.className = "health-options";
+      for (const index of group) {
+        const label = document.createElement("label");
+        const choice = document.createElement("input");
+        choice.type = "checkbox";
+        choice.dataset.whenYes = "";
+        choice.setAttribute("aria-label", [relation, sex, cancerTypes[index]].join(" "));
+        label.append(choice, cancerTypes[index]);
+        line.append(label);
+      }
+      cell.append(line);
+    }
+  }
+}
+
+const conditions = byId("health-conditions");
+const neverIll = byId("health-none");
+const illnesses = [...conditions.querySelectorAll("input")].filter(input => input !== neverIll);
+function syncConditions() {
+  const hasTumor = byId("health-tumor").checked;
+  const surgery = document.querySelector('input[name="tumor-surgery"]:checked');
+  byId("tumor-details").disabled = !hasTumor;
+  byId("surgery-details").disabled = !hasTumor || !surgery || surgery.value === "none";
+  byId("health-treatment").disabled = !illnesses.some(input => input.checked);
+}
+conditions.addEventListener("change", event => {
+  if (event.target === neverIll && neverIll.checked) {
+    for (const input of illnesses) input.checked = false;
+  } else if (event.target.checked) {
+    neverIll.checked = false;
+  }
+  syncConditions();
+});
+byId("tumor-details").addEventListener("change", syncConditions);
+syncConditions();
+
 
 for (const question of document.querySelectorAll("[data-question]")) {
   function syncQuestion() {
