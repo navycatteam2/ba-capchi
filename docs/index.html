@@ -577,12 +577,12 @@ body.premium-page>header,body.premium-page>main,body.premium-page>footer{display
           <label class="cancer-line" for="cancer-plan">แผนประกัน <em>*</em></label>
           <select id="cancer-plan" required disabled>
             <option value="">เลือกแผนประกัน</option>
-            <option>แผน 1 (ตัวอย่าง)</option>
           </select>
           <label class="cancer-line" for="cancer-frequency">ประเภทการจ่าย <em>*</em></label>
           <select id="cancer-frequency" required disabled>
             <option value="">เลือกประเภท</option>
             <option>รายเดือน</option>
+            <option>รายปี</option>
           </select>
           <label for="cancer-price">เบี้ยประกัน (บาท)</label>
           <input id="cancer-price" value="0.00" disabled>
@@ -644,7 +644,7 @@ body.premium-page>header,body.premium-page>main,body.premium-page>footer{display
     <div class="row"><div class="field "><label for="app-id">ApplicationID :</label><input id="app-id" value="APP-DEMO-0001" class="" disabled></div></div>
     <div class="row"><div class="field "><label for="insurer">บริษัทประกัน :</label><select id="insurer" disabled><option>บริษัท ประกันตัวอย่าง จำกัด</option></select></div><div class="field"><span class="label">งวดความคุ้มครอง :</span><div class="input-group"><select id="application-month" aria-label="เดือน" disabled><option value="12">ธ.ค.</option></select><select id="application-year" aria-label="ปี" disabled><option>2569</option></select></div></div></div>
     <div class="row"><div class="field "><label for="1-dob">วันเกิด :</label><input id="1-dob" value="08/04/2540" class="date" disabled></div><div class="field"><span class="label">อายุเมื่อสมัคร :</span><span><span class="age">29 ปี</span></span></div></div>
-    <div class="row"><div class="field "><label for="plan">แผน :</label><select id="plan" disabled><option>แผน 1 (1–39 ปี)</option></select></div><div class="field "><label for="frequency">ประเภทการชำระ :</label><select id="frequency" disabled><option>รายเดือน</option></select></div><span class="center">เบี้ยประกัน : 140</span></div>
+    <div class="row"><div class="field "><label for="plan">แผน :</label><select id="plan" disabled><option>แผน 1 (1–39 ปี)</option></select></div><div class="field "><label for="frequency">ประเภทการชำระ :</label><select id="frequency" disabled><option>รายเดือน</option></select></div><span id="sss-premium" class="center">เบี้ยประกัน : 140</span></div>
     <h2 class="section-title">ข้อมูลผู้เอาประกัน</h2>
     <div class="row"><div class="field "><label for="1-prefix">คำนำหน้าชื่อ :</label><select id="1-prefix" data-shared="prefix"><option>คุณ</option><option>นาย</option><option>นาง</option><option>นางสาว</option></select></div><div class="field "><label for="1-first">ชื่อ :</label><input id="1-first" value="ผู้สมัคร" data-shared="first" autocomplete="off"></div><div class="field "><label for="1-last">นามสกุล :</label><input id="1-last" value="ตัวอย่าง" data-shared="last" autocomplete="off"></div></div>
     <div class="row"><div class="field span-two identity"><span class="label" id="1-card-label"><label><input type="radio" name="identity-1" data-kind="card" checked> เลขที่บัตรประชาชน</label> :</span><div class="input-group"><input id="1-card" aria-labelledby="1-card-label" data-shared="card" autocomplete="off" inputmode="numeric" maxlength="13" value="0000000000000"><button type="button" id="check-id">ตรวจสอบ</button></div></div></div>
@@ -1077,6 +1077,15 @@ const cancerFrequency = byId("cancer-frequency");
 const cancerDetails = byId("cancer-details");
 const samplePrice = Number(byId("payment-premium").value);
 const cancerProduct = "ประกันมะเร็งและโรคร้ายแรง";
+// Master prices are entered independently for each payment frequency and shared across sexes.
+const cancerPlanFunds = ["200,000", "300,000", "500,000", "1,000,000"];
+const cancerPremiumMaster = [
+  { min: 1, max: 34, rates: [[138, 1656], [208, 2496], [338, 4056], [678, 8136]] },
+  { min: 35, max: 44, rates: [[198, 2376], [298, 3576], [498, 5976], [978, 11736]] },
+  { min: 45, max: 54, rates: [[398, 4776], [598, 7176], [988, 11856], [1978, 23736]] },
+  { min: 55, max: 60, rates: [[488, 5856], [738, 8856], [1228, 14736], [2468, 29616]] }
+];
+let visibleCancerBand = null;
 let premiumSelection = null;
 
 const premiumProducts = [
@@ -1129,10 +1138,10 @@ function updatePremium() {
   byId("premium-product").textContent = premiumSelection?.product ?? "";
   byId("premium-plan-info").textContent = premiumSelection?.plan ? premiumSelection.plan + " · " + premiumSelection.frequency : "รายเดือน";
   byId("premium-count").textContent = premiumSelection ? "1 รายการ" : "0 รายการ";
-  byId("premium-amount").value = (premiumSelection ? samplePrice : 0).toFixed(2);
+  byId("premium-amount").value = (premiumSelection ? premiumSelection.price ?? samplePrice : 0).toFixed(2);
   byId("premium-proceed").disabled = !premiumSelection;
   byId("premium-hint").textContent = !ready ? "กรอกข้อมูลที่มีเครื่องหมาย * ให้ครบเพื่อเลือกแผน"
-    : premiumSelection ? "เบี้ยตัวอย่างรายเดือน · ไม่มีการเรียกเก็บเงินจริง" : "เลือกแผนเพื่อดูยอดชำระตัวอย่าง";
+    : premiumSelection ? "เบี้ยตัวอย่าง" + (premiumSelection.frequency ?? "รายเดือน") + " · ไม่มีการเรียกเก็บเงินจริง" : "เลือกแผนเพื่อดูยอดชำระตัวอย่าง";
 }
 
 function setPremiumDocument() {
@@ -1224,12 +1233,12 @@ function formatThaiDate(date) {
   return day + "/" + month + "/" + (date.getFullYear() + 543);
 }
 
-function parseBirthDate(value) {
+function parseBirthDate(value, asOf) {
   const birth = parseThaiDate(value);
   const today = new Date();
-  if (!birth || birth > today) return null;
-  let age = today.getFullYear() - birth.getFullYear();
-  if (today.getMonth() < birth.getMonth() || (today.getMonth() === birth.getMonth() && today.getDate() < birth.getDate())) age--;
+  if (!birth || !asOf || birth > today || birth > asOf) return null;
+  let age = asOf.getFullYear() - birth.getFullYear();
+  if (asOf.getMonth() < birth.getMonth() || (asOf.getMonth() === birth.getMonth() && asOf.getDate() < birth.getDate())) age--;
   return { birth, age, date: formatThaiDate(birth) };
 }
 
@@ -1350,22 +1359,41 @@ byId("birth-ok").addEventListener("click", () => {
 });
 
 function updateCancerDialog() {
-  const birth = parseBirthDate(cancerDOB.value);
-  byId("cancer-age").value = birth ? birth.age + " ปี" : "";
   const period = parseThaiDate(cancerPeriod.value);
-  for (const [input, valid] of [[cancerPeriod, period], [cancerDOB, birth]]) {
+  const birth = parseBirthDate(cancerDOB.value, period);
+  const parsedDOB = parseThaiDate(cancerDOB.value);
+  const birthError = byId("cancer-error");
+  const band = birth ? cancerPremiumMaster.find(item => item.min <= birth.age && birth.age <= item.max) ?? null : null;
+  const birthdayAfterCoverage = parsedDOB && period && parsedDOB > period;
+  birthError.textContent = birthdayAfterCoverage ? "วันเกิดต้องไม่หลังวันเริ่มคุ้มครอง"
+    : birth && !band ? "ไม่พบแผนสำหรับอายุนี้ (อายุแรกเข้า 1–60 ปี)"
+    : "กรอกวันเกิดที่ถูกต้อง เช่น 08/04/2540";
+  byId("cancer-age").value = birth ? birth.age + " ปี" : "";
+  const validDOB = birth ? Boolean(band) : !period && parsedDOB && parsedDOB <= new Date();
+  for (const [input, valid] of [[cancerPeriod, period], [cancerDOB, validDOB]]) {
     const error = byId(input.getAttribute("aria-describedby"));
     error.hidden = Boolean(valid) || !input.value || (input === document.activeElement && input.value.length < 10);
     input.setAttribute("aria-invalid", String(!error.hidden));
   }
-  cancerPlan.disabled = !birth;
-  if (!birth) cancerPlan.value = "";
-  cancerFrequency.disabled = !cancerPlan.value;
-  if (!cancerPlan.value) cancerFrequency.value = "";
-  byId("cancer-company").value = cancerPlan.value ? byId("insurer").value : "–";
-  byId("cancer-price").value = (cancerFrequency.value ? samplePrice : 0).toFixed(2);
-  byId("cancer-confirm").disabled = !period || !birth || !cancerGender.value || !cancerPlan.value || !cancerFrequency.value || !cancerDetails.value.trim();
-  return birth;
+  if (band !== visibleCancerBand) {
+    const existingPlan = cancerPlan.value;
+    const planOptions = band ? cancerPlanFunds.map((fund, index) =>
+      new Option("Smile Care - " + fund + " (" + band.min + "-" + band.max + " ปี)", String(index))) : [];
+    cancerPlan.replaceChildren(new Option("เลือกแผนประกัน", ""), ...planOptions);
+    cancerPlan.value = band ? existingPlan : "";
+    visibleCancerBand = band;
+  }
+  cancerPlan.disabled = !band;
+  const plan = cancerPlan.value ? cancerPlan.selectedOptions[0]?.textContent : null;
+  cancerFrequency.disabled = !plan;
+  if (!plan) cancerFrequency.value = "";
+  const frequency = cancerFrequency.value;
+  const frequencyIndex = frequency === "รายเดือน" ? 0 : frequency === "รายปี" ? 1 : -1;
+  const price = band && plan && frequencyIndex >= 0 ? band.rates[Number(cancerPlan.value)]?.[frequencyIndex] ?? null : null;
+  byId("cancer-company").value = plan ? byId("insurer").value : "–";
+  byId("cancer-price").value = (price ?? 0).toFixed(2);
+  byId("cancer-confirm").disabled = !period || !birth || !cancerGender.value || price === null || !cancerDetails.value.trim();
+  return { period, birth, plan, frequency, price };
 }
 
 function openCancerDialog() {
@@ -1373,10 +1401,15 @@ function openCancerDialog() {
   cancerPeriod.value = saved?.period ?? cancerPeriod.defaultValue;
   cancerDOB.value = saved?.date ?? "";
   for (const radio of cancerGender) radio.checked = radio.value === saved?.gender;
-  cancerPlan.value = saved?.plan ?? "";
-  cancerFrequency.value = saved?.frequency ?? "";
+  cancerPlan.value = "";
+  cancerFrequency.value = "";
   cancerDetails.value = saved?.details ?? "";
   updateCancerDialog();
+  if (saved) {
+    cancerPlan.value = saved.planIndex;
+    cancerFrequency.value = saved.frequency;
+    updateCancerDialog();
+  }
   cancerDialog.showModal();
   cancerDOB.focus();
 }
@@ -1386,12 +1419,12 @@ byId("cancer-close").addEventListener("click", () => cancerDialog.close());
 byId("cancer-cancel").addEventListener("click", () => cancerDialog.close());
 cancerForm.addEventListener("submit", event => {
   event.preventDefault();
-  const birth = updateCancerDialog();
+  const { period, birth, plan, frequency, price } = updateCancerDialog();
   if (!premiumReady() || byId("cancer-confirm").disabled) return;
   premiumSelection = {
-    product: cancerProduct, period: formatThaiDate(parseThaiDate(cancerPeriod.value)),
-    date: birth.date, age: birth.age, gender: cancerGender.value, plan: cancerPlan.value,
-    frequency: cancerFrequency.value, details: cancerDetails.value.trim()
+    product: cancerProduct, period: formatThaiDate(period),
+    date: birth.date, age: birth.age, gender: cancerGender.value, plan,
+    planIndex: cancerPlan.value, frequency, price, details: cancerDetails.value.trim()
   };
   cancerDialog.close();
   updatePremium();
@@ -1425,6 +1458,12 @@ premiumForm.addEventListener("submit", event => {
   if (selected.gender) byId("gender").value = selected.gender;
   for (const label of document.querySelectorAll(".age")) label.textContent = selected.date ? selected.age + " ปี" : defaultAge;
   byId("plan").replaceChildren(new Option(selected.plan ?? selected.product));
+  const frequency = selected.frequency ?? "รายเดือน";
+  const price = selected.price ?? samplePrice;
+  byId("frequency").replaceChildren(new Option(frequency));
+  byId("payment-frequency").replaceChildren(new Option(frequency));
+  byId("sss-premium").textContent = "เบี้ยประกัน : " + (selected.price == null ? samplePrice : price.toFixed(2));
+  byId("payment-premium").value = price.toFixed(2);
   byId("sss-product").textContent = selected.product;
   byId("sss-details").textContent = selected.details ?? "";
   byId("sss-order").hidden = false;
